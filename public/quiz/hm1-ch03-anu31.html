@@ -55,7 +55,11 @@ const QS=[
 {q:"$A(r_1,\\theta_1)$ ও $B(r_2,\\theta_2)$ হলে $AB$-এর দৈর্ঘ্য কোনটি?",o:["$\\{r_1^2+r_2^2+2r_1r_2\\cos(\\theta_1+\\theta_2)\\}^{1/2}$","$\\{r_1^2+r_2^2+2r_1r_2\\sin(\\theta_1+\\theta_2)\\}^{1/2}$","$\\{r_1^2+r_2^2-2r_1r_2\\sin(\\theta_1-\\theta_2)\\}^{1/2}$","$\\{r_1^2+r_2^2-2r_1r_2\\cos(\\theta_1-\\theta_2)\\}^{1/2}$"],a:3,s:"IU'16-17",e:"$\\triangle OAB$-তে কোসাইন সূত্র: $AB^2=r_1^2+r_2^2-2r_1r_2\\cos(\\theta_1-\\theta_2)$।"},
 {q:"$(2\\sqrt3,90^\\circ)$ ও $(2\\sqrt5,180^\\circ)$ বিন্দুদ্বয়ের মধ্যবর্তী দূরত্ব কত?",o:["$4\\sqrt3$","$4\\sqrt2$","$4\\sqrt5$","$2\\sqrt3$"],a:1,s:"SUST'19-20",e:"দূরত্ব $=\\sqrt{(2\\sqrt5)^2+(2\\sqrt3)^2}=\\sqrt{32}=4\\sqrt2$।"}
 ];
-const BN=['ক','খ','গ','ঘ'],sel=new Array(QS.length).fill(-1);let done=false;
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch03-anu31';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
 const quiz=document.getElementById('quiz');
 QS.forEach((it,i)=>{
  const d=document.createElement('div');d.className='q';
@@ -64,13 +68,16 @@ QS.forEach((it,i)=>{
  `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
  quiz.appendChild(d);
 });
-function pick(i,j,btn){if(done)return;sel[i]=j;
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
  btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
 if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
-let t=19*60;const tm=document.getElementById('timer');
-const iv=setInterval(()=>{t--;tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+let t=19*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});const tm=document.getElementById('timer');
+const iv=setInterval(()=>{t--;save();tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
  if(t<=0)finish();},1000);
-function finish(){if(done)return;done=true;clearInterval(iv);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
  let score=0;
  QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
   opts[it.a].classList.add('right');
