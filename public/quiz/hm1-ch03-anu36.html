@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৩, অনুশীলনী ৩.৬</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+header b{font-size:17px}header span{color:#f3b3b3;font-size:14px}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:105px 14px 60px}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:12px"><img src="/HMT%20Logo.png" alt="H.M. Tutoring" style="height:46px"><div><span style="display:block;line-height:1.35;text-align:center"><span style="font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px">উচ্চতর গণিত ১ম পত্র</span><br><span style="font-size:clamp(15px,4.5vw,20px);font-weight:700;color:#2d2d30">অধ্যায় ৩: সরলরেখা</span> <span style="font-size:clamp(13px,4vw,16px);font-weight:600;color:#666">অনুশীলনী ৩.৬</span></span></div></div><div id="timer">32:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$3x+y=3$ এবং $3x-y=3$ রেখাদ্বয়ের ঢালদ্বয়ের গুণফল—", "o": ["$-9$", "$-1$", "$1$", "$9$"], "a": 0, "s": "চ.বো.'২৩", "e": "ঢাল $-3$ ও $3$; গুণফল $-9$।"}, {"q": "$y\\pm x=0$ রেখাদ্বয়ের মধ্যবর্তী কোণ—", "o": ["$45^\\circ$", "$60^\\circ$", "$90^\\circ$", "$120^\\circ$"], "a": 2, "s": "ম.বো.'২২", "e": "ঢাল $1$ ও $-1$; গুণফল $-1$, সুতরাং রেখাদ্বয় লম্ব, কোণ $90^\\circ$।"}, {"q": "$y=2x+3$ এবং $3x-y+5=0$ রেখাদ্বয়ের মধ্যবর্তী সূক্ষ্মকোণ কত?", "o": ["$\\tan^{-1}(-\\frac17)$", "$\\tan^{-1}(\\frac17)$", "$-\\tan^{-1}(\\frac17)$", "$\\tan^{-1}(7)$"], "a": 1, "s": "দি.বো.'২১", "e": "ঢাল $2$ ও $3$; $\\tan\\theta=\\left|\\frac{3-2}{1+6}\\right|=\\frac17$।"}, {"q": "$x-3y-8=0$ এবং $3x-y+7=0$ সরলরেখাদ্বয়ের অন্তর্ভুক্ত সূক্ষ্মকোণের মান কত?", "o": ["$\\tan^{-1}(-\\frac43)$", "$\\tan^{-1}(\\frac43)$", "$\\tan^{-1}(\\frac34)$", "$\\tan^{-1}(\\infty)$"], "a": 1, "s": "ব.বো.'১৯", "e": "ঢাল $\\frac13$ ও $3$; $\\tan\\theta=\\left|\\frac{3-\\frac13}{1+1}\\right|=\\frac43$।"}, {"q": "$x+y=3$ এবং $x-y=3$ রেখাদ্বয়ের মধ্যবর্তী কোণ কত?", "o": ["$30^\\circ$", "$45^\\circ$", "$60^\\circ$", "$90^\\circ$"], "a": 3, "s": "রা.বো.'২২", "e": "ঢাল $-1$ ও $1$; গুণফল $-1$, সুতরাং কোণ $90^\\circ$।"}, {"q": "$4x-3y+12=0$ এবং $3x+4y-9=0$ রেখা দুটির মধ্যবর্তী কোণ কোনটি?", "o": ["$45^\\circ$", "$60^\\circ$", "$90^\\circ$", "$120^\\circ$"], "a": 2, "s": "য.বো.'২১", "e": "$4\\cdot3+(-3)\\cdot4=0$, সুতরাং রেখাদ্বয় লম্ব, কোণ $90^\\circ$।"}, {"q": "$x-y=0$ এবং $x+y=0$ রেখাদ্বয়ের অন্তর্গত কোণ কত?", "o": ["$30^\\circ$", "$45^\\circ$", "$60^\\circ$", "$90^\\circ$"], "a": 3, "s": "রা.বো.'২১", "e": "ঢাল $1$ ও $-1$; গুণফল $-1$, সুতরাং কোণ $90^\\circ$।"}, {"q": "$2x+3y+4=0$ রেখার সমান্তরাল এবং $(1,2)$ বিন্দুগামী সরলরেখার সমীকরণ কোনটি?", "o": ["$3x-2y+8=0$", "$3x+2y+8=0$", "$2x+3y+8=0$", "$2x+3y-8=0$"], "a": 3, "s": "কু.বো.'২৫", "e": "সমান্তরাল রেখা $2x+3y+k=0$; $(1,2)$ বসালে $k=-8$।"}, {"q": "$8x-by-9=0$ এবং $4x+3y+2=0$ রেখাদ্বয় সমান্তরাল হলে $b$-এর মান কত?", "o": ["$-6$", "$-3$", "$3$", "$6$"], "a": 0, "s": "কু.বো.'২৩", "e": "সমান্তরালে $\\frac84=\\frac{-b}{3}$; সুতরাং $b=-6$।"}, {"q": "$2x-ky+1=0$ ও $3x+2y-6=0$ রেখাদ্বয় পরস্পর সমান্তরাল হলে $k$-এর মান কত হবে?", "o": ["$\\frac43$", "$\\frac34$", "$-\\frac34$", "$-\\frac43$"], "a": 3, "s": "দি.বো.'২২", "e": "$\\frac23=\\frac{-k}{2}$ থেকে $k=-\\frac43$।"}, {"q": "$k$-এর মান কত হলে $kx+3y+1=0$ এবং $y=3x+5$ রেখাদ্বয় পরস্পর সমান্তরাল হবে?", "o": ["$-9$", "$-1$", "$1$", "$9$"], "a": 0, "s": "ঢা.বো.'২১", "e": "প্রথম রেখার ঢাল $-\\frac{k}{3}$; সমান্তরালে $-\\frac{k}{3}=3$, সুতরাং $k=-9$।"}, {"q": "$a$-এর কোন মানের জন্য $(a-1)x+(a+1)y=7$ রেখাটি $3x+5y=-7$ রেখার সমান্তরাল হবে?", "o": ["$-7$", "$-4$", "$4$", "$7$"], "a": 2, "s": "চ.বো.'২৫", "e": "$\\frac{a-1}{3}=\\frac{a+1}{5}$ থেকে $5a-5=3a+3$, $a=4$।"}, {"q": "$2x+5y+1=0$ রেখার সমান্তরাল এবং $(1,0)$ বিন্দুগামী রেখার সমীকরণ কোনটি?", "o": ["$2x+5y-2=0$", "$2x+5y+2=0$", "$5x-2y-5=0$", "$5x-2y+5=0$"], "a": 0, "s": "দি.বো.'২১", "e": "সমান্তরাল রেখা $2x+5y+k=0$; $(1,0)$ বসালে $k=-2$।"}, {"q": "$2x+ky+1=0$ ও $3x-2y+5=0$ রেখাদ্বয় পরস্পর লম্ব হলে $k$-এর মান কত?", "o": ["$-6$", "$-3$", "$3$", "$6$"], "a": 2, "s": "ঢা.বো.'২৫", "e": "লম্বের শর্ত $a_1a_2+b_1b_2=0$: $6-2k=0$, $k=3$।"}, {"q": "$8x-by-9=0$ ও $4x+3y+2=0$ রেখাদ্বয়ের মধ্যে দ্বিতীয় রেখার উপর $(0,1)$ বিন্দু থেকে অঙ্কিত লম্বের সমীকরণ কোনটি?", "o": ["$3x-4y-4=0$", "$3x-4y+4=0$", "$3x-4y+2=0$", "$3x-4y-2=0$"], "a": 1, "s": "কু.বো.'২৩", "e": "$4x+3y+2=0$-এর উপর লম্ব রেখা $3x-4y+k=0$; $(0,1)$ বসালে $k=4$।"}, {"q": "$3x-4y+5=0$ রেখার উপর লম্ব এবং মূলবিন্দুগামী সরলরেখার সমীকরণ কোনটি?", "o": ["$4x-3y=0$", "$4x+3y=0$", "$3x+4y=0$", "$3x-4y=0$"], "a": 1, "s": "ব.বো.'২২", "e": "লম্ব রেখা $4x+3y+k=0$; মূলবিন্দুগামী বলে $k=0$।"}, {"q": "$3x+7y-2=0$ সরলরেখার উপর লম্ব এবং $(2,1)$ বিন্দুগামী রেখার সমীকরণ নিচের কোনটি?", "o": ["$3x+7y-13=0$", "$7x-3y-11=0$", "$7x+3y-11=0$", "$7x-3y-17=0$"], "a": 1, "s": "ব.বো.'২১", "e": "লম্ব রেখা $7x-3y+k=0$; $(2,1)$ বসালে $k=-11$।"}, {"q": "$ABC$ রেখার সমীকরণ $6x-4y+24=0$ এবং $C$ বিন্দুতে $CD$ রেখা $ABC$-এর উপর লম্ব হলে $CD$ রেখার ঢাল কত?", "o": ["$-\\frac32$", "$\\frac32$", "$-\\frac23$", "$\\frac23$"], "a": 2, "s": "কু.বো.'১৯", "e": "$ABC$-এর ঢাল $\\frac32$; লম্ব রেখার ঢাল $-\\frac{1}{3/2}=-\\frac23$।"}, {"q": "$3x-4y+1=0$ এবং $kx+3y+5=0$ রেখাদ্বয় পরস্পর লম্ব হলে $k$-এর মান কত?", "o": ["$4$", "$\\frac43$", "$-\\frac34$", "$-1$"], "a": 0, "s": "দি.বো.'২৫", "e": "$3k+(-4)(3)=0$ থেকে $k=4$।"}, {"q": "$M$-এর মান কত হলে $2x-y+6=0$ ও $3x+My-3=0$ রেখা দুইটি পরস্পর লম্ব হবে?", "o": ["$-6$", "$-\\frac32$", "$\\frac32$", "$6$"], "a": 3, "s": "চ.বো.'২৩", "e": "$2\\cdot3+(-1)M=0$ থেকে $M=6$।"}, {"q": "$3x-5y+7=0$ রেখার উপর লম্ব এবং $(2,1)$ বিন্দুগামী রেখার সমীকরণ কোনটি?", "o": ["$5x+3y-13=0$", "$5x+3y+13=0$", "$3x+5y-13=0$", "$5x-3y-13=0$"], "a": 0, "s": "কু.বো.'২২", "e": "লম্ব রেখা $5x+3y+k=0$; $(2,1)$ বসালে $k=-13$।"}, {"q": "$y=-3x+7$ রেখার সাথে লম্বরেখার ঢাল কত?", "o": ["$-3$", "$-\\frac13$", "$\\frac13$", "$3$"], "a": 2, "s": "কু.বো.'২১", "e": "ঢাল $-3$; লম্ব ঢাল $-\\frac{1}{-3}=\\frac13$।"}, {"q": "$k$-এর কোন মানের জন্য $2x-y+7=0$ এবং $3x+ky-5=0$ সরলরেখাদ্বয় পরস্পর লম্ব হবে?", "o": ["$-6$", "$-\\frac16$", "$\\frac16$", "$6$"], "a": 3, "s": "রা.বো.'১৯", "e": "$6-k=0$ থেকে $k=6$।"}, {"q": "$3x+7y-2=0$-এর উপর লম্ব এবং $(2,1)$ বিন্দুগামী সরলরেখার সমীকরণ—", "o": ["$3x-7y+13=0$", "$7x-3y-11=0$", "$7x+3y-17=0$", "$7x-3y-2=0$"], "a": 1, "s": "দি.বো.'২৫", "e": "লম্ব রেখা $7x-3y+k=0$; $(2,1)$ বসালে $k=-11$।"}, {"q": "$(1,2)$ বিন্দুগামী $3x+2y+5=0$ রেখার উপর লম্বরেখার সমীকরণ কোনটি?", "o": ["$2x+3y-8=0$", "$3x-2y+1=0$", "$3x+2y-7=0$", "$2x-3y+4=0$"], "a": 3, "s": "ঢা.বো.'২৩", "e": "লম্ব রেখা $2x-3y+k=0$; $(1,2)$ বসালে $k=4$।"}, {"q": "$a$-এর মান কত হলে $3x+2y-5=0$, $ax+4y-9=0$ এবং $x+2y-7=0$ সরলরেখাত্রয় সমবিন্দু হবে?", "o": ["$7$", "$5$", "$3$", "$-7$"], "a": 0, "s": "দি.বো.'২৫", "e": "প্রথম ও তৃতীয় রেখার ছেদবিন্দু $(-1,4)$; দ্বিতীয় রেখায় বসালে $-a+16-9=0$, $a=7$।"}, {"q": "$x+y=4$ এবং $x-y=2$ সরলরেখাদ্বয়ের ছেদবিন্দুগামী ও $y$-অক্ষের সমান্তরাল রেখার সমীকরণ—", "o": ["$y=1$", "$x=1$", "$y=3$", "$x=3$"], "a": 3, "s": "চ.বো.'২৩", "e": "ছেদবিন্দু $(3,1)$; $y$-অক্ষের সমান্তরাল রেখা $x=3$।"}, {"q": "$x+y+4=0$ এবং $x-y-2=0$ রেখা দুইটির ছেদবিন্দুর স্থানাঙ্ক কোনটি?", "o": ["$(3,1)$", "$(1,3)$", "$(-3,-1)$", "$(-1,-3)$"], "a": 3, "s": "চ.বো.'২২", "e": "যোগ করে $2x+2=0$, $x=-1$; প্রথম সমীকরণে বসালে $y=-3$।"}, {"q": "$2x+3y=7$ এবং $3ax-5by+15=0$ সমীকরণ দুটি একই সরলরেখা প্রকাশ করলে ধ্রুবক $a$-এর মান কত?", "o": ["$\\frac{10}{7}$", "$-\\frac{10}{7}$", "$\\frac57$", "$-\\frac57$"], "a": 0, "s": "য.বো.'২১", "e": "একই রেখা হলে $\\frac{2}{3a}=\\frac{7}{15}$; সুতরাং $a=\\frac{10}{7}$।"}, {"q": "$x+y=2$ এবং $y-x=0$ রেখাদ্বয়ের ছেদবিন্দুগামী এবং $x$-অক্ষের সমান্তরাল রেখার সমীকরণ নিচের কোনটি?", "o": ["$x=2$", "$y=2$", "$y-1=0$", "$x-1=0$"], "a": 2, "s": "ব.বো.'১৯", "e": "ছেদবিন্দু $(1,1)$; $x$-অক্ষের সমান্তরাল রেখা $y=1$।"}, {"q": "$x+y-4=0$ ও $x-y-2=0$ রেখা দুইটির ছেদবিন্দুর স্থানাঙ্ক কোনটি?", "o": ["$(-3,-1)$", "$(-1,-3)$", "$(1,3)$", "$(3,1)$"], "a": 3, "s": "য.বো.'২৫", "e": "যোগ করে $2x-6=0$, $x=3$; বসালে $y=1$।"}, {"q": "দুইটি সরলরেখা $x+by=1$ এবং $ax+y=1$, $(1,1)$ বিন্দুতে ছেদ করে। $a$ ও $b$-এর মান কত?", "o": ["$0,0$", "$0,1$", "$1,0$", "$1,1$"], "a": 0, "s": "ম.বো.'২১", "e": "$(1,1)$ বসালে $1+b=1$ ও $a+1=1$; সুতরাং $a=b=0$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch03-anu36';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=32*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=26?'অসাধারণ!':score>=18?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>

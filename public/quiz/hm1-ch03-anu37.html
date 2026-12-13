@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৩, অনুশীলনী ৩.৭</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+header b{font-size:17px}header span{color:#f3b3b3;font-size:14px}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:105px 14px 60px}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:12px"><img src="/HMT%20Logo.png" alt="H.M. Tutoring" style="height:46px"><div><span style="display:block;line-height:1.35;text-align:center"><span style="font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px">উচ্চতর গণিত ১ম পত্র</span><br><span style="font-size:clamp(15px,4.5vw,20px);font-weight:700;color:#2d2d30">অধ্যায় ৩: সরলরেখা</span> <span style="font-size:clamp(13px,4vw,16px);font-weight:600;color:#666">অনুশীলনী ৩.৭</span></span></div></div><div id="timer">21:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$(-\\sqrt3,1)$ বিন্দু হতে $\\sqrt3x-y+9=0$ রেখার উপর লম্বদূরত্ব কত?", "o": ["$\\frac54$ একক", "$\\frac52$ একক", "$\\frac72$ একক", "$5$ একক"], "a": 1, "s": "ব.বো.'২৫", "e": "লম্ব দূরত্ব $=\\frac{|\\sqrt3(-\\sqrt3)-1+9|}{\\sqrt{3+1}}=\\frac52$ একক।"}, {"q": "$3x-4y+12=0$ রেখা $AB$ হলে $(-1,-2)$ হতে $AB$ রেখার লম্ব দূরত্ব কোনটি?", "o": ["$\\frac15$", "$\\frac25$", "$2$", "$\\frac{17}{5}$"], "a": 3, "s": "ঢা.বো.'২৩", "e": "লম্ব দূরত্ব $=\\frac{|3(-1)-4(-2)+12|}{\\sqrt{9+16}}=\\frac{17}{5}$।"}, {"q": "$\\sqrt2x-y+5=0$ সরলরেখা হতে $(\\sqrt2,1)$ বিন্দুর লম্ব দূরত্ব কত?", "o": ["$2\\sqrt3$", "$3\\sqrt2$", "$\\frac23$", "$\\frac32$"], "a": 0, "s": "কু.বো.'২২", "e": "লম্ব দূরত্ব $=\\frac{|\\sqrt2\\cdot\\sqrt2-1+5|}{\\sqrt{2+1}}=\\frac{6}{\\sqrt3}=2\\sqrt3$।"}, {"q": "$(\\sqrt3,1)$ বিন্দু হতে $\\sqrt3x-y+8=0$ রেখার লম্ব দূরত্ব—", "o": ["$2$", "$5$", "$6$", "$5\\sqrt2$"], "a": 1, "s": "চ.বো.'২১", "e": "লম্ব দূরত্ব $=\\frac{|\\sqrt3\\cdot\\sqrt3-1+8|}{\\sqrt{3+1}}=\\frac{10}{2}=5$।"}, {"q": "$A(-4,0)$, $B(0,-3)$ হলে মূলবিন্দু থেকে $AB$-এর লম্ব দূরত্ব হলো—", "o": ["$5$", "$3$", "$\\frac{12}{5}$", "$\\frac{12}{25}$"], "a": 2, "s": "ঢা.বো.'১৯", "e": "$AB$: $\\frac{x}{-4}+\\frac{y}{-3}=1$, অর্থাৎ $3x+4y+12=0$; দূরত্ব $=\\frac{|12|}{\\sqrt{9+16}}=\\frac{12}{5}$।"}, {"q": "$A$ ঋণাত্মক $x$-অক্ষের উপর, $B$ ধনাত্মক $y$-অক্ষের উপর, $O$ থেকে $AB$-এর উপর লম্ব $OD=4$ এবং $\\angle AOD=60^{\\circ}$ হলে $AB$ রেখার সমীকরণ কোনটি?", "o": ["$x-\\sqrt3y+8=0$", "$x+\\sqrt3y+8=0$", "$\\sqrt3x-y+8=0$", "$\\sqrt3x+y+8=0$"], "a": 0, "s": "ঢা.বো.'২৫", "e": "$AB$-এর ঢাল $\\frac1{\\sqrt3}$; মূলবিন্দু হতে লম্ব দূরত্ব $4$ বলে সমীকরণ $x-\\sqrt3y+8=0$।"}, {"q": "$5x+3y+15=0$ রেখা $AB$ হলে মূলবিন্দু হতে $AB$-এর লম্ব দূরত্ব কোনটি?", "o": ["$\\frac{15}{8}$", "$\\frac{15}{34}$", "$\\frac{15}{\\sqrt{34}}$", "$\\frac{15}{2\\sqrt2}$"], "a": 2, "s": "দি.বো.'২৩", "e": "লম্ব দূরত্ব $=\\frac{|15|}{\\sqrt{25+9}}=\\frac{15}{\\sqrt{34}}$।"}, {"q": "$2x-y+4=0$ এবং $6x-3y=5$ রেখাদ্বয়ের মধ্যবর্তী দূরত্ব কত?", "o": ["$\\frac{17}{15}$ একক", "$\\frac{17}{3\\sqrt5}$ একক", "$\\frac{7}{\\sqrt5}$ একক", "$\\frac{17}{3}$ একক"], "a": 1, "s": "ব.বো.'২৫", "e": "$6x-3y=5$ অর্থাৎ $2x-y-\\frac53=0$; দূরত্ব $=\\frac{|4+\\frac53|}{\\sqrt5}=\\frac{17}{3\\sqrt5}$ একক।"}, {"q": "$2x+3y=9$ এবং $4x+6y=7$ সরলরেখাদ্বয়ের মধ্যবর্তী দূরত্ব কোনটি?", "o": ["$\\frac{1}{\\sqrt{13}}$", "$\\frac{2}{\\sqrt{13}}$", "$\\frac{11}{2\\sqrt{13}}$", "$\\frac{25}{2\\sqrt{13}}$"], "a": 2, "s": "ঢা.বো.'২৩", "e": "$4x+6y=7$ অর্থাৎ $2x+3y-\\frac72=0$; দূরত্ব $=\\frac{|-9+\\frac72|}{\\sqrt{13}}=\\frac{11}{2\\sqrt{13}}$।"}, {"q": "$4y=3(x-4)$ এবং $4y=3(x-1)$ রেখা দুইটির মধ্যবর্তী লম্ব দূরত্ব কত?", "o": ["$\\frac94$ একক", "$\\frac{15}{9}$ একক", "$\\frac95$ একক", "কোনোটিই নয়"], "a": 2, "s": "ঢা.বো.'২২, চ.বো.'১৯", "e": "রেখা দুটি $3x-4y-12=0$ ও $3x-4y-3=0$; দূরত্ব $=\\frac{9}{5}$ একক।"}, {"q": "$3x-4y-18=0$ এবং $-3x+4y-7=0$ রেখাদ্বয়ের মধ্যবর্তী লম্ব দূরত্ব কত?", "o": ["$\\pm5$", "$\\pm\\frac{11}{5}$", "$\\frac{11}{5}$", "$5$"], "a": 3, "s": "কু.বো.'২১", "e": "$-3x+4y-7=0$ অর্থাৎ $3x-4y+7=0$; দূরত্ব $=\\frac{|-18-7|}{5}=5$।"}, {"q": "$x-3y+4=0$ ও $2x-6y+3=0$ রেখাদ্বয়ের মধ্যবর্তী দূরত্ব কত?", "o": ["$\\frac{5}{2\\sqrt{10}}$", "$\\frac{1}{\\sqrt{10}}$", "$\\frac{5}{2\\sqrt2}$", "$\\frac{1}{2\\sqrt{10}}$"], "a": 0, "s": "রা.বো.'২৫", "e": "$2x-6y+3=0$ অর্থাৎ $x-3y+\\frac32=0$; দূরত্ব $=\\frac{|4-\\frac32|}{\\sqrt{10}}=\\frac{5}{2\\sqrt{10}}$।"}, {"q": "$3x-4y+3=0$ এবং $4x-3y+5=0$ রেখাদ্বয়ের অন্তর্গত স্থূলকোণের সমদ্বিখণ্ডকের সমীকরণ—", "o": ["$x+y=2$", "$x-y=2$", "$x+y+2=0$", "$x-y+2=0$"], "a": 2, "s": "ম.বো.'২১", "e": "সমদ্বিখণ্ডক $x+y+2=0$ ও $7x-7y+8=0$; স্থূলকোণেরটি $x+y+2=0$।"}, {"q": "ত্রিভুজের বাহুগুলির লম্বসমদ্বিখণ্ডকগুলির ছেদবিন্দুকে কী বলে?", "o": ["অন্তঃকেন্দ্র", "পরিকেন্দ্র", "লম্বকেন্দ্র", "ভরকেন্দ্র"], "a": 1, "s": "RU'17-18", "e": "বাহুর লম্বসমদ্বিখণ্ডকগুলির ছেদবিন্দু পরিকেন্দ্র; কোণের সমদ্বিখণ্ডকের ছেদ অন্তঃকেন্দ্র।"}, {"q": "$P(1,2)$ হতে $2x-y+5=0$ ও $x+y-4=0$ রেখাদ্বয়ের উপর লম্বের পাদবিন্দু যথাক্রমে $Q$ ও $R$ হলে $\\triangle PQR$-এর ক্ষেত্রফল কত?", "o": ["$\\frac32$", "$\\frac52$", "$\\frac34$", "$\\frac54$"], "a": 2, "s": "BUET'17-18, KUET'17-18", "e": "পাদবিন্দু $Q(-1,3)$ ও $R\\left(\\frac32,\\frac52\\right)$; ক্ষেত্রফল $\\frac34$।"}, {"q": "$(2,3)$ বিন্দু হতে $4x+3y-7=0$ রেখার সাপেক্ষে প্রতিবিম্ব বিন্দুর দূরত্ব কত?", "o": ["$2$", "$3$", "$4$", "$6$"], "a": 2, "s": "BUET'05-06, JUST'13-14", "e": "বিন্দু হতে রেখার লম্ব দূরত্ব $=\\frac{|8+9-7|}{5}=2$; প্রতিবিম্বের দূরত্ব দ্বিগুণ $=4$।"}, {"q": "$3x+4y+3=0$ ও $4x+3y+4=0$ রেখাদ্বয়ের অন্তর্গত কোণদ্বয়ের সমদ্বিখণ্ডকদ্বয়ের সমীকরণ কোনটি?", "o": ["$x-y+1=0,\\ x+y+1=0$", "$x-y+2=0,\\ x+y+7=0$", "$2x+3y=0,\\ 3x+2y=0$", "$2x-y+2=0,\\ 4x+3y+1=0$"], "a": 0, "s": "CU'14-15", "e": "$\\frac{3x+4y+3}{5}=\\pm\\frac{4x+3y+4}{5}$ থেকে $x-y+1=0$ ও $x+y+1=0$।"}, {"q": "$(1,1)$ বিন্দুর সাপেক্ষে $(3,4)$ বিন্দুর প্রতিবিম্ব কোনটি?", "o": ["$(-2,-3)$", "$(-1,-2)$", "$(-3,-4)$", "$(-2,3)$"], "a": 1, "s": "RU'13-14", "e": "$(1,1)$ মধ্যবিন্দু হলে প্রতিবিম্ব $(2-3,2-4)=(-1,-2)$।"}, {"q": "$x$-অক্ষের সাপেক্ষে $(2,-3)$ বিন্দুর প্রতিচ্ছবি কোনটি?", "o": ["$(-2,3)$", "$(2,3)$", "$(0,3)$", "$(2,0)$"], "a": 1, "s": "SylAgU'16-17", "e": "ভুজ একই, কোটির চিহ্ন বদলায়: $(2,3)$।"}, {"q": "$y$-অক্ষের সাপেক্ষে $(-3,-2)$ বিন্দুর প্রতিবিম্ব কোনটি?", "o": ["$(3,2)$", "$(-3,-2)$", "$(2,3)$", "$(3,-2)$"], "a": 3, "s": "HSTU'17-18", "e": "কোটি একই, ভুজের চিহ্ন বদলায়: $(3,-2)$।"}, {"q": "$(-2,3)$ ও $(5,10)$ বিন্দুদ্বয়ের সংযোগ রেখার সাপেক্ষে $(-1,6)$ বিন্দুর প্রতিবিম্ব কোনটি?", "o": ["$(3,7)$", "$(-4,3)$", "$(1,4)$", "$(0,6)$"], "a": 2, "s": "JUST'12-13", "e": "সংযোগ রেখা $x-y+5=0$; প্রতিবিম্ব $(1,4)$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch03-anu37';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=21*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>

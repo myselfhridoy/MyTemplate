@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৩, অনুশীলনী ৩.৫</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+header b{font-size:17px}header span{color:#f3b3b3;font-size:14px}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:105px 14px 60px}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:12px"><img src="/HMT%20Logo.png" alt="H.M. Tutoring" style="height:46px"><div><span style="display:block;line-height:1.35;text-align:center"><span style="font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px">উচ্চতর গণিত ১ম পত্র</span><br><span style="font-size:clamp(15px,4.5vw,20px);font-weight:700;color:#2d2d30">অধ্যায় ৩: সরলরেখা</span> <span style="font-size:clamp(13px,4vw,16px);font-weight:600;color:#666">অনুশীলনী ৩.৫</span></span></div></div><div id="timer">34:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$y+x=0$ সরলরেখাটি $x$-অক্ষের ধনাত্মক দিকের সাথে কত কোণ উৎপন্ন করে?", "o": ["$45^\circ$", "$135^\circ$", "$225^\circ$", "$315^\circ$"], "a": 1, "s": "চ.বো.'২৫, ব.বো.'১৯", "e": "ঢাল $-1$ বলে $135^\circ$।"}, {"q": "$3x+y=3$ এবং $3x-y=3$ রেখাদ্বয়ের ঢালদ্বয়ের গুণফল—", "o": ["$-9$", "$-1$", "$1$", "$9$"], "a": 0, "s": "চ.বো.'২৩", "e": "ঢাল $-3$ ও $3$; গুণফল $-9$।"}, {"q": "$4x-8y+23=0$ রেখার ঢাল কত?", "o": ["$-\frac12$", "$\frac12$", "$-2$", "$2$"], "a": 1, "s": "ব.বো.'২২", "e": "$m=-\frac{4}{-8}=\frac12$।"}, {"q": "একটি সরলরেখা $(5,5)$ ও $(3,7)$ বিন্দুগামী হলে ঢাল কত?", "o": ["$-2$", "$-1$", "$3$", "$10$"], "a": 1, "s": "ব.বো.'২১", "e": "$m=\frac{7-5}{3-5}=-1$।"}, {"q": "$x+y+3=0$ সরলরেখাটি $x$-অক্ষের ধনাত্মক দিকের সাথে কত ডিগ্রি কোণ উৎপন্ন করে?", "o": ["$45^\circ$", "$60^\circ$", "$90^\circ$", "$135^\circ$"], "a": 3, "s": "চ.বো.'১৯", "e": "ঢাল $-1$ বলে $135^\circ$।"}, {"q": "$A$ ঋণাত্মক $x$-অক্ষের উপর, $B$ ধনাত্মক $y$-অক্ষের উপর, $O$ থেকে $AB$-এর উপর লম্ব $OD$ এবং $\angle AOD=60^\circ$ হলে $OD$ রেখার ঢাল কত?", "o": ["$\sqrt3$", "$\frac{1}{\sqrt3}$", "$-\frac{1}{\sqrt3}$", "$-\sqrt3$"], "a": 3, "s": "ঢা.বো.'২৫", "e": "নতি কোণ $120^\circ$; ঢাল $-\sqrt3$।"}, {"q": "$qy+px+r=0$ রেখার ঢাল কোনটি?", "o": ["$-\frac{p}{q}$", "$-\frac{q}{p}$", "$\frac{q}{p}$", "$\frac{p}{q}$"], "a": 0, "s": "ঢা.বো.'২৩", "e": "ঢাল $-\frac{p}{q}$।"}, {"q": "$x$-অক্ষের সাথে $60^\circ$ কোণ ও মূলবিন্দুগামী রেখার সমীকরণ কোনটি?", "o": ["$x=\sqrt3y$", "$y=\sqrt3x$", "$y+\sqrt3x=0$", "$\sqrt3y+x=0$"], "a": 1, "s": "ব.বো.'২২", "e": "$y=\sqrt3x$।"}, {"q": "$2x+2y-\sqrt5=0$ সরলরেখাটি $x$-অক্ষের ধনাত্মক দিকের সাথে কত ডিগ্রি কোণ উৎপন্ন করে?", "o": ["$-135^\circ$", "$-45^\circ$", "$45^\circ$", "$135^\circ$"], "a": 3, "s": "ব.বো.'২১", "e": "ঢাল $-1$ বলে $135^\circ$।"}, {"q": "$A(-4,0)$, $B(0,-3)$ হলে $AB$-এর ঢাল কত?", "o": ["$\frac43$", "$\frac34$", "$-\frac34$", "$-\frac43$"], "a": 2, "s": "ঢা.বো.'১৯", "e": "$m=-\frac34$।"}, {"q": "$A(-1,3)$ এবং $B(-2,1)$ বিন্দুগামী সরলরেখার উপরিস্থিত $Q(b,b)$ বিন্দুর স্থানাঙ্ক কোনটি?", "o": ["$(-5,-5)$", "$(5,5)$", "$(-4,-4)$", "$(4,4)$"], "a": 0, "s": "কু.বো.'২৫", "e": "$AB$: $2x-y+5=0$; $b=-5$।"}, {"q": "$x$-অক্ষের সমান্তরাল সরলরেখার সমীকরণ হলো—", "o": ["$x=2$", "$x=y$", "$y=1$", "$x-y=2$"], "a": 2, "s": "ব.বো.'২৩", "e": "$y=b$ আকারের।"}, {"q": "$\sqrt2x-y+5=0$ রেখার $y$-অক্ষের খণ্ডিতাংশের দৈর্ঘ্য কোনটি?", "o": ["$-5$", "$-\frac{5}{\sqrt2}$", "$\frac{5}{\sqrt2}$", "$5$"], "a": 3, "s": "কু.বো.'২২", "e": "$y=5$, দৈর্ঘ্য $5$।"}, {"q": "$x+y+3=0$ রেখার $y$-অক্ষের খণ্ডিতাংশের পরিমাণ কত?", "o": ["$-3$", "$-1$", "$1$", "$3$"], "a": 3, "s": "চ.বো.'১৯", "e": "$y=-3$, পরিমাণ $3$।"}, {"q": "$(1,2)$ ও $(3,-2)$ বিন্দুগামী রেখার খণ্ডিতাংশের দৈর্ঘ্য কত?", "o": ["$2\sqrt5$", "$3\sqrt5$", "$5\sqrt2$", "$5\sqrt3$"], "a": 0, "s": "কু.বো.'২১", "e": "ছেদাংশ $2,4$; দৈর্ঘ্য $2\sqrt5$।"}, {"q": "$(3,-4)$ বিন্দুগামী ও $y$-অক্ষের সমান্তরাল রেখার সমীকরণ কোনটি?", "o": ["$x-3=0$", "$x+3=0$", "$y-4=0$", "$y+4=0$"], "a": 0, "s": "দি.বো.'২২", "e": "$x=3$।"}, {"q": "$3x+4y=12$ সরলরেখাটির লেখচিত্র কোনটি?", "o": ["$(3,0)$ ও $(0,4)$ ছেদবিন্দুগামী নিম্নগামী রেখা", "$(-4,0)$ ও $(0,3)$ ছেদবিন্দুগামী ঊর্ধ্বগামী রেখা", "$(4,0)$ ও $(0,3)$ ছেদবিন্দুগামী নিম্নগামী রেখা", "$(-3,0)$ ও $(4,0)$ ছেদবিন্দুগামী নিম্নগামী রেখা"], "a": 2, "s": "রা.বো.'১৯", "e": "$\frac{x}{4}+\frac{y}{3}=1$; ছেদবিন্দু $(4,0)$ ও $(0,3)$।"}, {"q": "মূলবিন্দু হতে $4$ একক দূরবর্তী ও $-1$ ঢালের রেখার সমীকরণ কোনটি?", "o": ["$x+y\pm4\sqrt2=0$", "$y-x\pm4\sqrt2=0$", "$y+4\sqrt2x=0$", "$4\sqrt2x-y=0$"], "a": 0, "s": "ব.বো.'২১", "e": "$\frac{|c|}{\sqrt2}=4$।"}, {"q": "$OC=3$, $\angle AOC=60^\circ$ হলে $AB$ রেখার সমীকরণ কোনটি?", "o": ["$\sqrt3x+y=6$", "$\sqrt3x-y=6$", "$x-\sqrt3y=6$", "$x+\sqrt3y=6$"], "a": 3, "s": "চ.বো.'২৫", "e": "$x\cos60^\circ+y\sin60^\circ=3$।"}, {"q": "$OP=\sqrt3$, $\angle POX=60^\circ$ হলে $AB$ রেখার সমীকরণ কোনটি?", "o": ["$\sqrt3x-y=2\sqrt3$", "$\sqrt3x+y=2\sqrt3$", "$x+\sqrt3y=2\sqrt3$", "$x-\sqrt3y=2\sqrt3$"], "a": 2, "s": "সি.বো.'২৩", "e": "$x\cos60^\circ+y\sin60^\circ=\sqrt3$।"}, {"q": "$2x+3y=7$ এবং $3ax-5by+15=0$ একই সরলরেখা প্রকাশ করলে $a$-এর মান কত?", "o": ["$\frac{10}{7}$", "$-\frac{10}{7}$", "$\frac57$", "$-\frac57$"], "a": 1, "s": "য.বো.'২১", "e": "$\frac{2}{3a}=\frac{-7}{15}$ বলে $a=-\frac{10}{7}$।"}, {"q": "$x+y=2$ এবং $y-x=0$ রেখাদ্বয়ের ছেদবিন্দুগামী ও $x$-অক্ষের সমান্তরাল রেখার সমীকরণ কোনটি?", "o": ["$x=2$", "$y=2$", "$y-1=0$", "$x-1=0$"], "a": 2, "s": "ব.বো.'১৯", "e": "ছেদবিন্দু $(1,1)$; রেখা $y=1$।"}, {"q": "$x+y-4=0$ ও $x-y-2=0$ রেখা দুইটির ছেদবিন্দুর স্থানাঙ্ক কোনটি?", "o": ["$(-3,-1)$", "$(-1,-3)$", "$(1,3)$", "$(3,1)$"], "a": 3, "s": "য.বো.'২৫", "e": "$x=3$, $y=1$।"}, {"q": "$x+by=1$ এবং $ax+y=1$ রেখাদ্বয় $(1,1)$ বিন্দুতে ছেদ করলে $a$ ও $b$-এর মান কত?", "o": ["$0,0$", "$0,1$", "$1,0$", "$1,1$"], "a": 0, "s": "ম.বো.'২১", "e": "$(1,1)$ বসালে $a=b=0$।"},{"q": "একটি সরলরেখা $(0,4)$ এবং $(10,-4)$ বিন্দুগামী হলে— (i) রেখাটির ঢাল $-\\frac45$; (ii) রেখাটির সমীকরণ $4x+5y=20$; (iii) বিন্দুদ্বয়ের সংযোগ রেখাংশের মধ্যবিন্দু $(5,0)$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 3, "s": "ব.বো.'২৫", "e": "ঢাল $\\frac{-4-4}{10-0}=-\\frac45$; সমীকরণ $4x+5y=20$; মধ্যবিন্দু $(5,0)$—তিনটিই সঠিক।"},{"q": "$2x-y+1=0$ সরলরেখাটি— (i) $x+2y+1=0$ রেখার উপর লম্ব; (ii) $x-2y+1=0$ রেখার সমান্তরাল; (iii) দ্বারা অক্ষদ্বয়ের মধ্যবর্তী খণ্ডিত অংশের পরিমাণ $\\frac{\\sqrt5}{2}$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 1, "s": "ব.বো.'২৩", "e": "$2\\cdot1+(-1)\\cdot2=0$ বলে (i) সঠিক; ঢাল $2$ বনাম $\\frac12$ বলে (ii) ভুল; ছেদাংশ $-\\frac12$ ও $1$ বলে খণ্ডিতাংশ $\\frac{\\sqrt5}{2}$, (iii) সঠিক।"},{"q": "$4x-5y+9=0$ সরলরেখাটির— (i) ঢাল $\\frac45$; (ii) $x$-অক্ষের খণ্ডিতাংশ $\\frac94$; (iii) $y$-অক্ষের ছেদবিন্দু $(0,\\frac95)$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 1, "s": "কু.বো.'২২", "e": "ঢাল $\\frac45$; $x$-ছেদাংশ চিহ্নসহ $-\\frac94$ বলে (ii) ভুল; $y$-ছেদবিন্দু $(0,\\frac95)$ সঠিক।"},{"q": "$3x+4y-12=0$ সরলরেখাটি অক্ষদ্বয়ের সাথে একটি ত্রিভুজ গঠন করলে— (i) ত্রিভুজটির ক্ষেত্রফল $6$ বর্গ একক; (ii) ত্রিভুজটি ১ম চতুর্ভাগে অবস্থিত; (iii) অক্ষদ্বয় কর্তৃক রেখাটির খণ্ডিত অংশের পরিমাণ $5$ একক। নিচের কোনটি সঠিক?", "o": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "a": 3, "s": "ব.বো.'২১", "e": "ছেদাংশ $4$ ও $3$; ক্ষেত্রফল $6$, খণ্ডিতাংশ $5$—তিনটিই সঠিক।"},{"q": "$x-\\sqrt3y-\\sqrt3=0$ সরলরেখাটির— (i) ঢাল $-\\frac{1}{\\sqrt3}$; (ii) লম্ব রেখার ঢাল $-\\sqrt3$; (iii) $x$-অক্ষের খণ্ডিতাংশ $\\sqrt3$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 2, "s": "ব.বো.'১৯", "e": "ঢাল $\\frac{1}{\\sqrt3}$ বলে (i) ভুল; লম্ব ঢাল $-\\sqrt3$, $x$-ছেদাংশ $\\sqrt3$—(ii) ও (iii) সঠিক।"},{"q": "$y-x-2=0$ সরলরেখাটি— (i) $x$-অক্ষের সাথে $45^\\circ$ কোণ উৎপন্ন করে; (ii) দ্বারা অক্ষদ্বয়ের মধ্যবর্তী খণ্ডিতাংশের দৈর্ঘ্য $4$; (iii) $y$-অক্ষকে $(0,2)$ বিন্দুতে ছেদ করে। নিচের কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 1, "s": "ম.বো.'২৫", "e": "ঢাল $1$ বলে কোণ $45^\\circ$; খণ্ডিতাংশ $2\\sqrt2\\ne4$, (ii) ভুল; $y$-ছেদবিন্দু $(0,2)$ সঠিক।"},{"q": "$2x-3y=0$ একটি সরলরেখার সমীকরণ— (i) রেখাটি মূলবিন্দুগামী; (ii) $(3,2)$ বিন্দুটি রেখাটির উপর অবস্থিত; (iii) $(2,-3)$ বিন্দু থেকে রেখাটির লম্ব দূরত্ব $\\frac{1}{\\sqrt{13}}$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 0, "s": "কু.বো.'২৩", "e": "মূলবিন্দুগামী; $(3,2)$ রেখার উপর; দূরত্ব $\\sqrt{13}\\ne\\frac1{\\sqrt{13}}$, (iii) ভুল।"},{"q": "$A(3,-2)$, $B(4,6)$ এবং $C(5,7)$ কোনো ত্রিভুজের শীর্ষবিন্দু হলে— (i) ভরকেন্দ্র $(4,\\frac{11}{3})$; (ii) $BC$-এর মধ্যবিন্দু $(\\frac92,\\frac{13}{2})$; (iii) $AB$-এর সমীকরণ $8x-y-26=0$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 3, "s": "চ.বো.'২২", "e": "ভরকেন্দ্র $(4,\\frac{11}{3})$; $BC$-এর মধ্যবিন্দু $(\\frac92,\\frac{13}{2})$; $AB$-এর ঢাল $8$—তিনটিই সঠিক।"},{"q": "$Q(2,-2)$ ও $R(0,4)$ হলে— (i) $QR$-এর মধ্যবিন্দুর স্থানাঙ্ক $(1,1)$; (ii) $QR$-এর সমান্তরাল রেখার ঢাল $3$; (iii) $QR$-এর দৈর্ঘ্য $2\\sqrt{10}$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 1, "s": "কু.বো.'২১", "e": "মধ্যবিন্দু $(1,1)$; ঢাল $-3$ বলে (ii) ভুল; দৈর্ঘ্য $2\\sqrt{10}$ সঠিক।"},{"q": "$x+y-2=0$ রেখাটির— (i) সমান্তরাল রেখা $2x+2y+3=0$; (ii) মূলবিন্দু হতে লম্ব দূরত্ব $\\sqrt2$ একক; (iii) দ্বারা অক্ষদ্বয়ের সাথে উৎপন্ন ত্রিভুজের ক্ষেত্রফল $2$ বর্গ একক। নিচের কোনটি সঠিক?", "o": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "a": 3, "s": "কু.বো.'১৯", "e": "সহগের অনুপাত সমান বলে সমান্তরাল; দূরত্ব $\\sqrt2$; ক্ষেত্রফল $2$—তিনটিই সঠিক।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch03-anu35';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=34*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=20?'অসাধারণ!':score>=14?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>

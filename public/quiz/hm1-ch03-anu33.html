@@ -26,7 +26,7 @@ footer{text-align:center;color:#777;font-size:13px;padding:20px}
 </style>
 </head>
 <body>
-<header><div style="display:flex;align-items:center;gap:12px"><img src="/HMT%20Logo.png" alt="H.M. Tutoring" style="height:46px"><div><span style="display:block;line-height:1.35;text-align:center"><span style="font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px">উচ্চতর গণিত ১ম পত্র</span><br><span style="font-size:clamp(15px,4.5vw,20px);font-weight:700;color:#2d2d30">অধ্যায় ৩: সরলরেখা</span> <span style="font-size:clamp(13px,4vw,16px);font-weight:600;color:#666">অনুশীলনী ৩.৩</span></span></div></div><div id="timer">7:00</div></header>
+<header><div style="display:flex;align-items:center;gap:12px"><img src="/HMT%20Logo.png" alt="H.M. Tutoring" style="height:46px"><div><span style="display:block;line-height:1.35;text-align:center"><span style="font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px">উচ্চতর গণিত ১ম পত্র</span><br><span style="font-size:clamp(15px,4.5vw,20px);font-weight:700;color:#2d2d30">অধ্যায় ৩: সরলরেখা</span> <span style="font-size:clamp(13px,4vw,16px);font-weight:600;color:#666">অনুশীলনী ৩.৩</span></span></div></div><div id="timer">10:00</div></header>
 <main>
 <div id="result"></div>
 <div id="quiz"></div>
@@ -34,7 +34,7 @@ footer{text-align:center;color:#777;font-size:13px;padding:20px}
 </main>
 <footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
 <script>
-const QS=[{"q": "$A(-2,4)$, $B(-3,0)$, $C(5,0)$ হলে $\\triangle ABC$-এর ক্ষেত্রফল কত?", "o": ["$20$ বর্গ একক", "$32$ বর্গ একক", "$16$ বর্গ একক", "$12$ বর্গ একক"], "a": 2, "s": "ম.বো.'২৩", "e": "ভূমি $BC=8$, উচ্চতা $4$; ক্ষেত্রফল $\\frac12\\cdot8\\cdot4=16$।"}, {"q": "$x+y-4=0$ সরলরেখাটি অক্ষদ্বয়ের সাথে যে ত্রিভুজ তৈরি করে তার ক্ষেত্রফল কত বর্গ একক?", "o": ["$4$", "$8$", "$16$", "$32$"], "a": 1, "s": "য.বো.'২২", "e": "ছেদাংশ $4$ ও $4$; ক্ষেত্রফল $\\frac12|4\\times4|=8$।"}, {"q": "$AB$ রেখার উপর মূলবিন্দু থেকে লম্ব $OC=3$ এবং $\\angle AOC=60^\\circ$ হলে $\\triangle OAB$-এর ক্ষেত্রফল কত বর্গ একক?", "o": ["$3\\sqrt6$", "$6\\sqrt3$", "$9\\sqrt3$", "$12\\sqrt3$"], "a": 1, "s": "চ.বো.'২৫", "e": "$OA=6$, $OB=2\\sqrt3$; ক্ষেত্রফল $6\\sqrt3$।"}, {"q": "$2x+2y-\\sqrt5=0$ সরলরেখাটি দ্বারা অক্ষদ্বয়ের সহিত উৎপন্ন ত্রিভুজের ক্ষেত্রফল কোনটি?", "o": ["$\\frac58$ বর্গ একক", "$\\frac54$ বর্গ একক", "$\\frac52$ বর্গ একক", "$4\\sqrt5$ বর্গ একক"], "a": 0, "s": "ব.বো.'২১", "e": "ছেদাংশ $\\frac{\\sqrt5}{2}$ করে; ক্ষেত্রফল $\\frac58$।"}, {"q": "$(1,2)$, $(3,4)$ ও $(5,6)$ বিন্দু তিনটির অবস্থান কোনটি?", "o": ["সমরেখ", "সমকোণী ত্রিভুজ", "সমদ্বিবাহু ত্রিভুজ", "সমবাহু ত্রিভুজ"], "a": 0, "s": "কু.বো.'২৩", "e": "ক্ষেত্রফল $0$, তাই সমরেখ।"}, {"q": "$3x+y=3$ এবং $3x-y=3$ রেখাদ্বয় $y$-অক্ষের সাথে যে ত্রিভুজ উৎপন্ন করে তার ক্ষেত্রফল কত বর্গ একক?", "o": ["$3$", "$6$", "$12$", "$18$"], "a": 0, "s": "চ.বো.'২৩", "e": "ভূমি $6$, উচ্চতা $1$; ক্ষেত্রফল $3$।"}, {"q": "$x+y+4=0$ এবং $x-y-2=0$ রেখা দুইটি $x$-অক্ষের সাথে যে ত্রিভুজ গঠন করে তার ক্ষেত্রফল কত?", "o": ["$9$ বর্গ একক", "$6$ বর্গ একক", "$4$ বর্গ একক", "$3$ বর্গ একক"], "a": 0, "s": "চ.বো.'২২", "e": "ভূমি $6$, উচ্চতা $3$; ক্ষেত্রফল $9$।"}];
+const QS=[{"q": "$A(-2,4)$, $B(-3,0)$, $C(5,0)$ হলে $\\triangle ABC$-এর ক্ষেত্রফল কত?", "o": ["$20$ বর্গ একক", "$32$ বর্গ একক", "$16$ বর্গ একক", "$12$ বর্গ একক"], "a": 2, "s": "ম.বো.'২৩", "e": "ভূমি $BC=8$, উচ্চতা $4$; ক্ষেত্রফল $\\frac12\\cdot8\\cdot4=16$।"}, {"q": "$x+y-4=0$ সরলরেখাটি অক্ষদ্বয়ের সাথে যে ত্রিভুজ তৈরি করে তার ক্ষেত্রফল কত বর্গ একক?", "o": ["$4$", "$8$", "$16$", "$32$"], "a": 1, "s": "য.বো.'২২", "e": "ছেদাংশ $4$ ও $4$; ক্ষেত্রফল $\\frac12|4\\times4|=8$।"}, {"q": "$AB$ রেখার উপর মূলবিন্দু থেকে লম্ব $OC=3$ এবং $\\angle AOC=60^\\circ$ হলে $\\triangle OAB$-এর ক্ষেত্রফল কত বর্গ একক?", "o": ["$3\\sqrt6$", "$6\\sqrt3$", "$9\\sqrt3$", "$12\\sqrt3$"], "a": 1, "s": "চ.বো.'২৫", "e": "$OA=6$, $OB=2\\sqrt3$; ক্ষেত্রফল $6\\sqrt3$।"}, {"q": "$2x+2y-\\sqrt5=0$ সরলরেখাটি দ্বারা অক্ষদ্বয়ের সহিত উৎপন্ন ত্রিভুজের ক্ষেত্রফল কোনটি?", "o": ["$\\frac58$ বর্গ একক", "$\\frac54$ বর্গ একক", "$\\frac52$ বর্গ একক", "$4\\sqrt5$ বর্গ একক"], "a": 0, "s": "ব.বো.'২১", "e": "ছেদাংশ $\\frac{\\sqrt5}{2}$ করে; ক্ষেত্রফল $\\frac58$।"}, {"q": "$(1,2)$, $(3,4)$ ও $(5,6)$ বিন্দু তিনটির অবস্থান কোনটি?", "o": ["সমরেখ", "সমকোণী ত্রিভুজ", "সমদ্বিবাহু ত্রিভুজ", "সমবাহু ত্রিভুজ"], "a": 0, "s": "কু.বো.'২৩", "e": "ক্ষেত্রফল $0$, তাই সমরেখ।"}, {"q": "$3x+y=3$ এবং $3x-y=3$ রেখাদ্বয় $y$-অক্ষের সাথে যে ত্রিভুজ উৎপন্ন করে তার ক্ষেত্রফল কত বর্গ একক?", "o": ["$3$", "$6$", "$12$", "$18$"], "a": 0, "s": "চ.বো.'২৩", "e": "ভূমি $6$, উচ্চতা $1$; ক্ষেত্রফল $3$।"}, {"q": "$x+y+4=0$ এবং $x-y-2=0$ রেখা দুইটি $x$-অক্ষের সাথে যে ত্রিভুজ গঠন করে তার ক্ষেত্রফল কত?", "o": ["$9$ বর্গ একক", "$6$ বর্গ একক", "$4$ বর্গ একক", "$3$ বর্গ একক"], "a": 0, "s": "চ.বো.'২২", "e": "ভূমি $6$, উচ্চতা $3$; ক্ষেত্রফল $9$।"}, {"q": "$x=0$, $x=4$, $y=2$, $y=6$ রেখাগুলো দ্বারা আবদ্ধ এলাকার ক্ষেত্রফল কত বর্গ একক?", "o": ["$24$", "$16$", "$12$", "$8$"], "a": 1, "s": "য.বো.'১৯", "e": "আয়তের বাহু $4$ ও $4$; ক্ষেত্রফল $4\\times4=16$।"}, {"q": "$(m,0)$, $(0,n)$, $(1,1)$ বিন্দু তিনটি সমরেখ হওয়ার শর্ত কোনটি?", "o": ["$m-n=mn$", "$m-n+mn=0$", "$m+n=0$", "$m+n=mn$"], "a": 3, "s": "কু.বো.'২৩", "e": "$\\frac1m+\\frac1n=1$ থেকে $m+n=mn$।"}, {"q": "$x+y-4=0$ ও $x-y-2=0$ রেখা দুইটি $y$-অক্ষের সাথে যে ত্রিভুজ গঠন করে তার ক্ষেত্রফল কত?", "o": ["$3$ বর্গ একক", "$4$ বর্গ একক", "$6$ বর্গ একক", "$9$ বর্গ একক"], "a": 3, "s": "য.বো.'২৫", "e": "ভূমি $6$, উচ্চতা $3$; ক্ষেত্রফল $\\frac12\\cdot6\\cdot3=9$।"}];
 const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
 const KEY='hmquiz-hm1-ch03-anu33';
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -51,7 +51,7 @@ QS.forEach((it,i)=>{
 function pick(i,j,btn){if(done)return;sel[i]=j;save();
  btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
 if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
-let t=7*60;
+let t=10*60;
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
  if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
 document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
@@ -67,7 +67,7 @@ function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.re
   if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
   document.getElementById('e'+i).style.display='block';});
  const r=document.getElementById('result');r.style.display='block';
- r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=15?'অসাধারণ!':score>=10?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=8?'অসাধারণ!':score>=5?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
  document.getElementById('submit').style.display='none';
  window.scrollTo({top:0,behavior:'smooth'});}
 </script>
