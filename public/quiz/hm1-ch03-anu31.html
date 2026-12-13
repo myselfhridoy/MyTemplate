@@ -74,8 +74,11 @@ if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
 let t=19*60;
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
  if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
-document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});const tm=document.getElementById('timer');
-const iv=setInterval(()=>{t--;save();tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
  if(t<=0)finish();},1000);
 function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
  let score=0;
