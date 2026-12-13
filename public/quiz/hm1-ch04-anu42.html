@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৪, অনুশীলনী ৪.২</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৪: বৃত্ত</span><span class="exercise">অনুশীলনী ৪.২</span></div><div id="timer">18:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$y=mx+c$ রেখাটি $x^2+y^2=25$ বৃত্তকে স্পর্শ করার শর্ত কোনটি?", "o": ["$c=-25\\sqrt{1+m^2}$", "$c=25\\sqrt{1+m^2}$", "$c=\\pm5\\sqrt{1+m^2}$", "$c=\\pm r\\sqrt{1+m^2}$"], "a": 2, "s": "য.বো.'২২", "e": "$c^2=a^2(1+m^2)$; এখানে $a=5$, তাই $c=\\pm5\\sqrt{1+m^2}$।"}, {"q": "$y=mx+c$ রেখা $x^2+y^2=25$ বৃত্তের স্পর্শক হওয়ার শর্ত কোনটি?", "o": ["$c=\\pm25\\sqrt{1+m^2}$", "$c=\\pm5\\sqrt{1-m^2}$", "$c=\\pm\\sqrt{1+m^2}$", "$c=\\pm5\\sqrt{1+m^2}$"], "a": 3, "s": "য.বো.'২৫", "e": "$c^2=25(1+m^2)$ থেকে $c=\\pm5\\sqrt{1+m^2}$।"}, {"q": "$x^2+y^2=9$ বৃত্তের স্পর্শক $x$-অক্ষের সাথে $30^\\circ$ কোণ করে। স্পর্শকের সমীকরণ কোনটি?", "o": ["$x+\\sqrt3y\\pm6=0$", "$\\sqrt3x-y\\pm6=0$", "$x-\\sqrt3y\\pm9=0$", "$x-\\sqrt3y\\pm6=0$"], "a": 3, "s": "সি.বো.'২৫", "e": "ঢাল $\\tan30^\\circ=\\dfrac{1}{\\sqrt3}$; $y=\\dfrac{x}{\\sqrt3}\\pm\\dfrac{6}{\\sqrt3}$ থেকে $x-\\sqrt3y\\pm6=0$।"}, {"q": "$3x-4y+4=0$ ও $6x-8y-7=0$ একই বৃত্তের দুইটি সমান্তরাল স্পর্শক হলে বৃত্তটির ব্যাসার্ধ কত?", "o": ["$\\frac32$", "$\\frac34$", "$3$", "$\\frac38$"], "a": 1, "s": "সি.বো.'২২", "e": "স্পর্শকদ্বয়ের দূরত্ব $=\\dfrac{|8-(-7)|}{\\sqrt{36+64}}=\\dfrac32=$ ব্যাস; তাই ব্যাসার্ধ $\\dfrac34$।"}, {"q": "$x^2+y^2-6x+4y+4=0$ বৃত্তের $y$-অক্ষের স্পর্শবিন্দু কোনটি?", "o": ["$(0,2)$", "$(2,0)$", "$(-2,0)$", "$(0,-2)$"], "a": 3, "s": "দি.বো.'২৫", "e": "কেন্দ্র $(3,-2)$, ব্যাসার্ধ $3$; $y$-অক্ষের স্পর্শবিন্দু কেন্দ্রের পাশে $(0,-2)$।"}, {"q": "কেন্দ্র $(-3,0)$-বিশিষ্ট একটি বৃত্ত $y$-অক্ষকে মূলবিন্দুতে স্পর্শ করে। বৃত্তটির $y$-অক্ষের সমান্তরাল অপর স্পর্শকের সমীকরণ কোনটি?", "o": ["$x+6=0$", "$x-6=0$", "$x=0$", "$y+6=0$"], "a": 0, "s": "রা.বো.'১৭", "e": "ব্যাসার্ধ $3$; অপর উল্লম্ব স্পর্শক $x=-3-3=-6$, অর্থাৎ $x+6=0$।"}, {"q": "$x^2+y^2=25$ বৃত্তের অভিলম্ব $4x-3y=0$ হলে— (i) ছেদবিন্দু $(4,4)$ (ii) স্পর্শক $3x+4y=25$ (iii) সমান্তরাল স্পর্শক $4x-3y=25$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "a": 1, "s": "কু.বো.'২৫", "e": "অভিলম্ব বৃত্তকে $(3,4)$ ও $(-3,-4)$ বিন্দুতে ছেদ করে, তাই (i) ভুল; $(3,4)$ বিন্দুতে স্পর্শক $3x+4y=25$ এবং সমান্তরাল স্পর্শক $4x-3y=\\pm25$, তাই (ii) ও (iii) সঠিক।"}, {"q": "$x^2+y^2-2x-4y+4=0$ বৃত্তের $(0,2)$ বিন্দুতে স্পর্শকের সমীকরণ কোনটি?", "o": ["$x=0$", "$x=2$", "$y=0$", "$y=2$"], "a": 0, "s": "য.বো.'২২", "e": "$(0,2)$ বিন্দুতে স্পর্শকের সূত্রে $0+2y-(x+0)-2(y+2)+4=0$, অর্থাৎ $x=0$।"}, {"q": "$x^2+y^2=100$ বৃত্তের $(6,8)$ বিন্দুতে স্পর্শক কোনটি?", "o": ["$3x+4y-50=0$", "$4x+3y-50=0$", "$3x-4y+50=0$", "$4x-3y-50=0$"], "a": 0, "s": "রা.বো.'২৫", "e": "$(6,8)$ বিন্দুতে স্পর্শকের সূত্রে $6x+8y=100$, অর্থাৎ $3x+4y-50=0$।"}, {"q": "$(2,0)$ বিন্দুতে $2x^2+2y^2=20x-32$ বৃত্তের স্পর্শকের সমীকরণ কোনটি?", "o": ["$x=2$", "$y=2$", "$x=0$", "$x+y=2$"], "a": 0, "s": "কু.বো.'১৭", "e": "সহগ $1$ করলে বৃত্ত $x^2+y^2-10x+16=0$; $(2,0)$ বিন্দুতে স্পর্শকের সূত্রে $2x-5(x+2)+16=0$, অর্থাৎ $x=2$।"}, {"q": "$(1,-1)$ বিন্দু হতে $x^2+y^2-3x-4y+7=0$ বৃত্তে অঙ্কিত স্পর্শকের দৈর্ঘ্য কোনটি?", "o": ["$\\sqrt2$", "$\\sqrt{10}$", "$4$", "$10$"], "a": 1, "s": "ব.বো.'২২", "e": "$S_1=1+1-3+4+7=10$; দৈর্ঘ্য $=\\sqrt{S_1}=\\sqrt{10}$ একক।"}, {"q": "$(1,1)$ বিন্দু হতে $x^2+y^2+2(x+y)=0$ বৃত্তের উপর অঙ্কিত স্পর্শকের দৈর্ঘ্য কোনটি?", "o": ["$\\sqrt3$", "$\\sqrt5$", "$\\sqrt6$", "$\\sqrt7$"], "a": 2, "s": "সি.বো.'২২", "e": "$S_1=1+1+2+2=6$; দৈর্ঘ্য $=\\sqrt6$ একক।"}, {"q": "$(-5,1)$ বিন্দু থেকে $x^2+y^2-6x=0$ বৃত্তে অঙ্কিত স্পর্শকের দৈর্ঘ্য কত?", "o": ["$2\\sqrt{14}$", "$\\sqrt{14}$", "$2\\sqrt7$", "$14$"], "a": 0, "s": "সি.বো.'২৫", "e": "$S_1=25+1+30=56$; দৈর্ঘ্য $=\\sqrt{56}=2\\sqrt{14}$ একক।"}, {"q": "$x^2+y^2-3x-4y+5=0$ ও $3x^2+3y^2-6x-9y-3=0$ বৃত্তদ্বয়ের সাধারণ জ্যা-এর সমীকরণ কোনটি?", "o": ["$x+y-6=0$", "$x-y-6=0$", "$x+y+6=0$", "$x-y+6=0$"], "a": 0, "s": "ঢা.বো.'২২, '১৭", "e": "দ্বিতীয় বৃত্তকে $3$ দিয়ে ভাগ করে $x^2+y^2-2x-3y-1=0$; বিয়োগে $-x-y+6=0$, অর্থাৎ $x+y-6=0$।"}, {"q": "কেন্দ্র $O(0,0)$-বিশিষ্ট একটি বৃত্তের একটি জ্যা $AB$-এর মধ্যবিন্দু $C(-1,2)$ হলে জ্যাটির সমীকরণ কোনটি?", "o": ["$x+2y-5=0$", "$x-2y+5=0$", "$2x-y+5=0$", "$2x+y-5=0$"], "a": 1, "s": "দি.বো.'২৩", "e": "মধ্যবিন্দু বসালে $-x+2y=(-1)^2+2^2=5$, অর্থাৎ $x-2y+5=0$।"}, {"q": "$y=x+2$ সরলরেখাটি $x^2+y^2=16$ বৃত্তে যে জ্যা উৎপন্ন করে সেটির দৈর্ঘ্য কত?", "o": ["$\\sqrt{30}$", "$2\\sqrt{14}$", "$2\\sqrt2$", "$2\\sqrt7$"], "a": 1, "s": "SUST 18-19", "e": "কেন্দ্র থেকে জ্যার দূরত্ব $d=\\dfrac{2}{\\sqrt2}=\\sqrt2$; দৈর্ঘ্য $=2\\sqrt{16-2}=2\\sqrt{14}$ একক।"}, {"q": "$x^2+y^2-2x+6y-6=0$ বৃত্তের $x-y=0$ জ্যাটি পরিধির যেকোনো বিন্দুর সঙ্গে যে কোণ উৎপন্ন করে তা হলো—", "o": ["$\\dfrac{\\pi}{6}$", "$\\dfrac{\\pi}{4}$", "$\\dfrac{\\pi}{3}$", "$\\dfrac{2\\pi}{3}$"], "a": 1, "s": "KUET 17-18", "e": "কেন্দ্র $(1,-3)$, ব্যাসার্ধ $4$; কেন্দ্র থেকে জ্যার দূরত্ব $\\dfrac{4}{\\sqrt2}=2\\sqrt2$, তাই কেন্দ্রস্থ কোণ $90^\\circ$ ও পরিধিস্থ কোণ $\\dfrac{\\pi}{4}$।"}, {"q": "$4x^2+4y^2-8x+24y-17=0$ বৃত্তের কেন্দ্র হতে $x-y-6=0$ জ্যা-টির উপর অঙ্কিত লম্বের পাদবিন্দু হতে জ্যাটি $y$-অক্ষকে যেখানে ছেদ করে তার দূরত্ব কত?", "o": ["$4\\sqrt2$", "$2\\sqrt2$", "$\\sqrt2$", "$5\\sqrt2$"], "a": 1, "s": "KUET 15-16", "e": "কেন্দ্র $(1,-3)$; লম্বের পাদবিন্দু $(2,-4)$; জ্যা $y$-অক্ষকে $(0,-6)$ বিন্দুতে ছেদ করে; দূরত্ব $\\sqrt{2^2+2^2}=2\\sqrt2$ একক।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch04-anu42';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=18*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
