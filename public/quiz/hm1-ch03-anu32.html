@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৩, অনুশীলনী ৩.১</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+header b{font-size:17px}header span{color:#f3b3b3;font-size:14px}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:105px 14px 60px}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:12px"><img src="/HMT%20Logo.png" alt="H.M. Tutoring" style="height:46px"><div><span style="display:block;line-height:1.35;text-align:center"><span style="font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px">উচ্চতর গণিত ১ম পত্র</span><br><span style="font-size:clamp(15px,4.5vw,20px);font-weight:700;color:#2d2d30">অধ্যায় ৩: সরলরেখা</span> <span style="font-size:clamp(13px,4vw,16px);font-weight:600;color:#666">অনুশীলনী ৩.১</span></span></div></div><div id="timer">19:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[
+{q:"$(-\\sqrt3,-1)$ বিন্দুর পোলার স্থানাঙ্ক কত?",o:["$(2,-\\frac{2\\pi}{3})$","$(2,\\frac{\\pi}{6})$","$(2,\\frac{7\\pi}{6})$","$(2,\\frac{4\\pi}{3})$"],a:2,s:"ব.বো.'২৫",e:"$r=2$, ৩য় চতুর্ভাগে $\\theta=\\pi+\\tan^{-1}\\frac{1}{\\sqrt3}=\\frac{7\\pi}{6}$।"},
+{q:"$(-1,-\\sqrt3)$ বিন্দুর পোলার স্থানাঙ্ক কত?",o:["$(2,240^\\circ)$","$(2,120^\\circ)$","$(2,60^\\circ)$","$(2,30^\\circ)$"],a:0,s:"ম.বো.'২৩",e:"Calculator: SHIFT → Pol → ( → -1, -√3 ) = ⇒ $r=2$, $\\theta=240^\\circ$।"},
+{q:"$(-4,4\\sqrt3)$ বিন্দুর পোলার স্থানাঙ্ক কোনটি?",o:["$(4\\sqrt2,\\frac{\\pi}{3})$","$(4\\sqrt2,-\\frac{\\pi}{3})$","$(8,\\frac{2\\pi}{3})$","$(8,\\frac{4\\pi}{3})$"],a:2,s:"ব.বো.'২২",e:"$r=\\sqrt{16+48}=8$, ২য় চতুর্ভাগে $\\theta=\\pi-\\tan^{-1}\\sqrt3=\\frac{2\\pi}{3}$।"},
+{q:"$(-1,\\sqrt3)$ বিন্দুটির পোলার স্থানাঙ্ক—",o:["$(2,-60^\\circ)$","$(2,30^\\circ)$","$(2,120^\\circ)$","$(2,240^\\circ)$"],a:2,s:"চ.বো.'২১",e:"Calculator: SHIFT → Pol → ( → -1, √3 ) = ⇒ $r=2$, $\\theta=120^\\circ$।"},
+{q:"$(-1,-1)$ বিন্দুটির পোলার স্থানাঙ্ক—",o:["$(\\sqrt2,\\frac{\\pi}{4})$","$(\\sqrt2,\\frac{5\\pi}{4})$","$(2,\\frac{\\pi}{4})$","$(2,\\frac{5\\pi}{4})$"],a:1,s:"ব.বো.'১৯",e:"Calculator: SHIFT → Pol → ( → -1, -1 ) = ⇒ $r=1.414$, $\\theta=225^\\circ=\\frac{5\\pi}{4}$।"},
+{q:"$(-2,-2)$ বিন্দুর পোলার স্থানাঙ্ক কোনটি?",o:["$(2\\sqrt2,\\frac{\\pi}{4})$","$(2\\sqrt2,\\frac{3\\pi}{4})$","$(2\\sqrt2,\\frac{5\\pi}{4})$","$(2\\sqrt2,\\frac{7\\pi}{4})$"],a:2,s:"চ.বো.'২৫",e:"Calculator: SHIFT → Pol → ( → -2, -2 ) = ⇒ $r=2.828$, $\\theta=225^\\circ$।"},
+{q:"$(-1,-1)$ বিন্দুর পোলার স্থানাঙ্ক কোনটি?",o:["$(\\sqrt2,-45^\\circ)$","$(\\sqrt2,45^\\circ)$","$(\\sqrt2,135^\\circ)$","$(\\sqrt2,225^\\circ)$"],a:3,s:"কু.বো.'২২",e:"Calculator: SHIFT → Pol → ( → -1, -1 ) = ⇒ $r=1.414$, $\\theta=225^\\circ$।"},
+{q:"$(\\sqrt2,-\\sqrt2)$ বিন্দুর পোলার স্থানাঙ্ক কত?",o:["$(4,\\frac{7\\pi}{4})$","$(6,-\\frac{\\pi}{4})$","$(8,\\frac{\\pi}{4})$","$(2,-\\frac{\\pi}{4})$"],a:3,s:"ঢা.বো.'২১",e:"Calculator: SHIFT → Pol → ( → √2, -√2 ) = ⇒ $r=2$, $\\theta=-45^\\circ$।"},
+{q:"$(2,270^\\circ)$ বিন্দুর কার্তেসীয় স্থানাঙ্ক কত?",o:["$(-2,0)$","$(-1,-2)$","$(0,-2)$","$(0,-1)$"],a:2,s:"কু.বো.'২৫",e:"Calculator: SHIFT → Rec → ( → 2, 270 ) = ⇒ $x=0$, $y=-2$।"},
+{q:"$(3,-60^\\circ)$ বিন্দুর কার্তেসীয় স্থানাঙ্ক কোনটি?",o:["$(-\\frac32,\\frac{3\\sqrt3}{2})$","$(-\\frac32,-\\frac{3\\sqrt3}{2})$","$(\\frac32,-\\frac{3\\sqrt3}{2})$","$(\\frac{3\\sqrt3}{2},-\\frac32)$"],a:2,s:"সি.বো.'২৩",e:"Calculator: SHIFT → Rec → ( → 3, -60 ) = ⇒ $x=1.5$, $y=-2.598$।"},
+{q:"$(1,150^\\circ)$ বিন্দুর কার্তেসীয় স্থানাঙ্ক নিচের কোনটি?",o:["$(\\frac{\\sqrt3}{2},\\frac12)$","$(-\\frac{\\sqrt3}{2},\\frac12)$","$(\\frac{\\sqrt3}{2},-\\frac12)$","$(-\\frac{\\sqrt3}{2},-\\frac12)$"],a:1,s:"ঢা.বো.'২২, সি.বো.'১৯",e:"Calculator: SHIFT → Rec → ( → 1, 150 ) = ⇒ $x=-0.866$, $y=0.5$।"},
+{q:"$(3,270^\\circ)$ বিন্দুটির কার্তেসীয় স্থানাঙ্ক—",o:["$(-3,0)$","$(0,-3)$","$(3,-3)$","$(0,0)$"],a:1,s:"ম.বো.'২১",e:"Calculator: SHIFT → Rec → ( → 3, 270 ) = ⇒ $x=0$, $y=-3$।"},
+{q:"কোনো বিন্দুর পোলার স্থানাঙ্ক $(5,90^\\circ)$ হলে কার্তেসীয় স্থানাঙ্ক হবে—",o:["$(0,0)$","$(0,5)$","$(5,0)$","$(5,5)$"],a:1,s:"য.বো.'১৯",e:"Calculator: SHIFT → Rec → ( → 5, 90 ) = ⇒ $x=0$, $y=5$।"},
+{q:"$(2,150^\\circ)$ বিন্দুর কার্তেসীয় স্থানাঙ্ক কত?",o:["$(\\sqrt3,1)$","$(\\sqrt3,-1)$","$(-\\sqrt3,1)$","$(-\\sqrt3,-1)$"],a:2,s:"য.বো.'২৫",e:"Calculator: SHIFT → Rec → ( → 2, 150 ) = ⇒ $x=-1.732$, $y=1$।"},
+{q:"$r=a\\sin\\theta$ সমীকরণটির কার্তেসীয় সমীকরণ কোনটি?",o:["$ax^2+y^2-y=0$","$x^2+y^2+ay=0$","$x^2+y^2-ay=0$","$x^2+ay^2-y=0$"],a:2,s:"BUTEX'12-13",e:"$r^2=ar\\sin\\theta$; $r^2=x^2+y^2$ ও $r\\sin\\theta=y$ বলে $x^2+y^2=ay$।"},
+{q:"$x^2+y^2-by=0$ সমীকরণটির পোলার সমীকরণ কোনটি?",o:["$x=y\\sin\\theta$","$r=b\\cos\\theta$","$r=b\\sin\\theta$","$r=b$"],a:2,s:"JNU'15-16",e:"$r^2-br\\sin\\theta=0$; $r\\ne0$ হলে $r=b\\sin\\theta$।"},
+{q:"$2r\\sin^2\\frac{\\theta}{2}=1$ সমীকরণটির কার্তেসীয় সমীকরণ কোনটি?",o:["$y^2=1+2x$","$y^2=4(1-x)$","$y^2=4(1+x)$","$x^2=4(1+y)$"],a:0,s:"DU'18-19",e:"$2\\sin^2\\frac\\theta2=1-\\cos\\theta$ বলে $r-r\\cos\\theta=1$, অর্থাৎ $r=1+x$; বর্গ করে $y^2=1+2x$।"},
+{q:"$A(r_1,\\theta_1)$ ও $B(r_2,\\theta_2)$ হলে $AB$-এর দৈর্ঘ্য কোনটি?",o:["$\\{r_1^2+r_2^2+2r_1r_2\\cos(\\theta_1+\\theta_2)\\}^{1/2}$","$\\{r_1^2+r_2^2+2r_1r_2\\sin(\\theta_1+\\theta_2)\\}^{1/2}$","$\\{r_1^2+r_2^2-2r_1r_2\\sin(\\theta_1-\\theta_2)\\}^{1/2}$","$\\{r_1^2+r_2^2-2r_1r_2\\cos(\\theta_1-\\theta_2)\\}^{1/2}$"],a:3,s:"IU'16-17",e:"$\\triangle OAB$-তে কোসাইন সূত্র: $AB^2=r_1^2+r_2^2-2r_1r_2\\cos(\\theta_1-\\theta_2)$।"},
+{q:"$(2\\sqrt3,90^\\circ)$ ও $(2\\sqrt5,180^\\circ)$ বিন্দুদ্বয়ের মধ্যবর্তী দূরত্ব কত?",o:["$4\\sqrt3$","$4\\sqrt2$","$4\\sqrt5$","$2\\sqrt3$"],a:1,s:"SUST'19-20",e:"দূরত্ব $=\\sqrt{(2\\sqrt5)^2+(2\\sqrt3)^2}=\\sqrt{32}=4\\sqrt2$।"}
+];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch03-anu31';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=19*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=15?'অসাধারণ!':score>=10?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
