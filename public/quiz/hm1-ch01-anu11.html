@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ১, অনুশীলনী ১.১</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+header b{font-size:17px}header span{color:#f3b3b3;font-size:14px}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:105px 14px 60px}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:12px"><img src="/HMT%20Logo.png" alt="H.M. Tutoring" style="height:46px"><div><span style="display:block;line-height:1.35;text-align:center"><span style="font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px">উচ্চতর গণিত ১ম পত্র</span><br><span style="font-size:clamp(15px,4.5vw,20px);font-weight:700;color:#2d2d30">অধ্যায় ১: ম্যাট্রিক্স ও নির্ণায়ক</span> <span style="font-size:clamp(13px,4vw,16px);font-weight:600;color:#666">অনুশীলনী ১.১</span></span></div></div><div id="timer">29:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$A=(a_{ij})$ বিপ্রতিসম হলে— (i) $i\ne j$ হলে $a_{ij}=-a_{ji}$ (ii) $i=j$ হলে $a_{ij}=0$ (iii) $m\ne n$। কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 0, "s": "ঢা.বো.'২৫", "e": "বিপ্রতিসম ম্যাট্রিক্স বর্গ হয়, $a_{ij}=-a_{ji}$ এবং কর্ণের ভুক্তি $0$।"}, {"q": "$A=\begin{bmatrix}a&0&0\\0&b&0\\0&0&c\end{bmatrix}$ স্কেলার ম্যাট্রিক্স হবে যখন—", "o": ["$a=b+c$", "$a=b=c$", "$b=c+a$", "$c=a+b$"], "a": 1, "s": "কু.বো.'২৫", "e": "স্কেলার ম্যাট্রিক্সে কর্ণের সব ভুক্তি সমান, তাই $a=b=c$।"}, {"q": "$\begin{bmatrix}1&2&0\\0&4&5\\0&0&6\end{bmatrix}$ ম্যাট্রিক্সটি— (i) বর্গ (ii) নিম্ন-ত্রিভুজাকার (iii) ট্রেস $11$। কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 1, "s": "ম.বো.'২৫", "e": "কর্ণের নিচে $0$ থাকায় ঊর্ধ্ব-ত্রিভুজাকার; ট্রেস $=1+4+6=11$।"}, {"q": "নিচের কোনটি সমঘাতী ($A^2=A$) ম্যাট্রিক্স?", "o": ["$\begin{bmatrix}-2&-1\\-2&-1\end{bmatrix}$", "$\begin{bmatrix}2&1\\-2&-1\end{bmatrix}$", "$\begin{bmatrix}-2&1\\-2&-1\end{bmatrix}$", "$\begin{bmatrix}2&1\\-2&1\end{bmatrix}$"], "a": 1, "s": "কু.বো.'২২", "e": "$\begin{bmatrix}2&1\\-2&-1\end{bmatrix}^2=\begin{bmatrix}4-2&2-1\\-4+2&-2+1\end{bmatrix}=\begin{bmatrix}2&1\\-2&-1\end{bmatrix}$।"}, {"q": "নিচের কোনটি অভেদঘাতী ($A^2=I$) ম্যাট্রিক্স?", "o": ["$\begin{bmatrix}1\\4\\3\end{bmatrix}$", "$\begin{bmatrix}-7&16\\-3&7\end{bmatrix}$", "$\begin{bmatrix}5&7&9\end{bmatrix}$", "$\begin{bmatrix}0&0\\0&0\end{bmatrix}$"], "a": 1, "s": "ম.বো.'২৩", "e": "$\begin{bmatrix}-7&16\\-3&7\end{bmatrix}^2=\begin{bmatrix}49-48&-112+112\\21-21&-48+49\end{bmatrix}=I$।"}, {"q": "$A=\begin{bmatrix}0&-3&2\\3&0&4\\-2&-4&0\end{bmatrix}$ একটি— (i) বিপ্রতিসম (ii) ব্যতিক্রমী (iii) কর্ণ ম্যাট্রিক্স। কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 0, "s": "সি.বো.'২১", "e": "$A^T=-A$ বলে বিপ্রতিসম; বিজোড় ক্রমের বিপ্রতিসম ম্যাট্রিক্সের নির্ণায়ক $0$, তাই ব্যতিক্রমী।"}, {"q": "$\begin{bmatrix}-6&0&0\\0&-6&0\\0&0&-6\end{bmatrix}$ ম্যাট্রিক্সটি— (i) বর্গ (ii) অভেদক (iii) স্কেলার। কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 1, "s": "য.বো.'২১", "e": "কর্ণের ভুক্তি সব $-6$ বলে স্কেলার, কিন্তু $1$ নয় বলে অভেদক নয়।"}, {"q": "$\begin{bmatrix}1&x&2\\-5&3&4\\y&4&9\end{bmatrix}$ প্রতিসম হলে $(x,y)$ কোনটি?", "o": ["$(5,-2)$", "$(-5,2)$", "$(5,2)$", "$(-5,-2)$"], "a": 1, "s": "ঢা.বো.'২৫", "e": "প্রতিসমে $x=a_{21}=-5$, $y=a_{13}=2$।"}, {"q": "$\begin{bmatrix}p&2&-3\\-2&0&x\\3&-5&0\end{bmatrix}$ বিপ্রতিসম হলে $p+x$ কত?", "o": ["$-5$", "$2$", "$5$", "$-3$"], "a": 2, "s": "রা.বো.'২৫", "e": "বিপ্রতিসমে কর্ণের ভুক্তি $p=0$ এবং $x=-(-5)=5$; যোগফল $5$।"}, {"q": "$A=\begin{bmatrix}2&5&-1\\6&x&5\\-4&-9&4\end{bmatrix}$-এর ট্রেস $8$ হলে $x$ কত?", "o": ["$2$", "$8$", "$6$", "$5$"], "a": 0, "s": "রা.বো.'২৫", "e": "ট্রেস $=2+x+4=8$, তাই $x=2$।"}, {"q": "$\begin{bmatrix}2x-y&5\\3&y\end{bmatrix}=\begin{bmatrix}6&5\\3&-2\end{bmatrix}$ হলে $x$ কত?", "o": ["$4$", "$2$", "$1$", "$0$"], "a": 1, "s": "দি.বো.'২৫", "e": "একই অবস্থানের ভুক্তি মিলিয়ে $y=-2$ এবং $2x-y=6$ থেকে $x=2$।"}, {"q": "$\begin{bmatrix}4&0&-2\\0&5&m\\-2&4&5\end{bmatrix}$ প্রতিসম হলে $m$ কত?", "o": ["$-2$", "$0$", "$4$", "$5$"], "a": 2, "s": "কু.বো.'২৩", "e": "প্রতিসমে $m=a_{32}=4$।"}, {"q": "$P,Q,R$-এর ক্রম যথাক্রমে $3\times5,\ 5\times3,\ 2\times3$ হলে $R(P+Q^T)$-এর ক্রম কোনটি?", "o": ["$3\times3$", "$2\times5$", "$3\times5$", "$5\times3$"], "a": 1, "s": "রা.বো.'২৫", "e": "$Q^T$ হলো $3\times5$, তাই $P+Q^T$ হলো $3\times5$; $R(2\times3)$ দিয়ে গুণে ফল $2\times5$।"}, {"q": "$A,B,C$-এর ক্রম যথাক্রমে $4\times3,\ 3\times4,\ 4\times7$ হলে $(A^T+B)C$-এর ক্রম কোনটি?", "o": ["$3\times4$", "$3\times7$", "$4\times3$", "$4\times7$"], "a": 1, "s": "য.বো.'২৫", "e": "$A^T$ ও $B$ দুটোই $3\times4$; এরপর $C(4\times7)$ দিয়ে গুণে ফল $3\times7$।"}, {"q": "$A=\begin{bmatrix}2&3\\4&5\end{bmatrix}$, $B=\begin{bmatrix}2&3&1\\4&5&1\end{bmatrix}$ হলে— (i) $A-B=\begin{bmatrix}0&0&-1\\0&0&-1\end{bmatrix}$ (ii) $A^TB$-এর ক্রম $2\times3$ (iii) $AB$ নির্ণয়যোগ্য। কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 2, "s": "দি.বো.'২১", "e": "ক্রম আলাদা বলে $A-B$ হয় না; $A^TB$ ও $AB$ দুটোরই ক্রম $2\times3$।"}, {"q": "$A$-এর ক্রম $p\times q$ এবং $B$-এর ক্রম $n\times r$ হলে $AB$ বিদ্যমান থাকার শর্ত কোনটি?", "o": ["$p=r$", "$p=n$", "$q=r$", "$q=n$"], "a": 3, "s": "কু.বো.'২২", "e": "$AB$ হতে হলে $A$-এর কলামসংখ্যা $=$ $B$-এর সারিসংখ্যা, অর্থাৎ $q=n$।"}, {"q": "$A,B,C$-এর আকার যথাক্রমে $5\times3,\ 3\times5,\ 4\times5$ হলে $C(A+B^T)$-এর আকার কোনটি?", "o": ["$4\times3$", "$3\times4$", "$5\times5$", "$5\times3$"], "a": 0, "s": "সি.বো.'২১", "e": "$B^T$ হলো $5\times3$, তাই $A+B^T$ হলো $5\times3$; $C(4\times5)$ দিয়ে গুণে ফল $4\times3$।"}, {"q": "$A=\begin{bmatrix}3&5&1\\4&0&2\\1&6&4\end{bmatrix}$ হলে $A-2I$ কোনটি?", "o": ["$\begin{bmatrix}5&5&1\\4&2&2\\1&6&6\end{bmatrix}$", "$\begin{bmatrix}1&5&1\\4&-2&2\\1&6&2\end{bmatrix}$", "$\begin{bmatrix}1&3&-1\\4&0&2\\1&6&4\end{bmatrix}$", "$\begin{bmatrix}1&3&-1\\2&-2&0\\-1&4&2\end{bmatrix}$"], "a": 1, "s": "রা.বো.'১৭", "e": "$A-2I$-তে শুধু কর্ণের ভুক্তি থেকে $2$ কমে: $3-2=1$, $0-2=-2$, $4-2=2$।"}, {"q": "$A=\begin{bmatrix}1&2&3\\4&-1&2\\0&1&-5\end{bmatrix}$ হলে $A+3I$ কোনটি?", "o": ["$\begin{bmatrix}-2&2&3\\4&-4&2\\0&1&-8\end{bmatrix}$", "$\begin{bmatrix}-2&2&3\\4&2&2\\0&1&-2\end{bmatrix}$", "$\begin{bmatrix}4&2&3\\4&2&2\\0&1&-2\end{bmatrix}$", "$\begin{bmatrix}-2&5&3\\4&-1&5\\0&4&-2\end{bmatrix}$"], "a": 2, "s": "দি.বো.'২৩", "e": "$A+3I$-তে শুধু কর্ণের ভুক্তিতে $3$ যোগ হয়: $1+3=4$, $-1+3=2$, $-5+3=-2$।"}, {"q": "$A=\begin{bmatrix}1&2\\0&-3\end{bmatrix}$, $B=\begin{bmatrix}-2&3\\-1&4\end{bmatrix}$ হলে $A+B$ কোনটি?", "o": ["$\begin{bmatrix}-1&5\\1&1\end{bmatrix}$", "$\begin{bmatrix}-1&-5\\-1&1\end{bmatrix}$", "$\begin{bmatrix}-1&5\\-1&1\end{bmatrix}$", "$\begin{bmatrix}-1&5\\-1&-1\end{bmatrix}$"], "a": 2, "s": "ব.বো.'২১", "e": "অনুরূপ ভুক্তি যোগ করে $A+B=\begin{bmatrix}1-2&2+3\\0-1&-3+4\end{bmatrix}=\begin{bmatrix}-1&5\\-1&1\end{bmatrix}$।"}, {"q": "উপরের $A,B$-এর জন্য $A^T-B^T$ কোনটি?", "o": ["$\begin{bmatrix}3&1\\-1&-7\end{bmatrix}$", "$\begin{bmatrix}-3&1\\-1&-7\end{bmatrix}$", "$\begin{bmatrix}3&-1\\-1&-7\end{bmatrix}$", "$\begin{bmatrix}3&1\\1&-7\end{bmatrix}$"], "a": 0, "s": "ব.বো.'২১", "e": "$A^T-B^T=(A-B)^T=\begin{bmatrix}3&-1\\1&-7\end{bmatrix}^T=\begin{bmatrix}3&1\\-1&-7\end{bmatrix}$।"}, {"q": "$A+B=\begin{bmatrix}2&-3\\4&-1\end{bmatrix}$ এবং $A-B=\begin{bmatrix}4&5\\-2&7\end{bmatrix}$ হলে $B$ কোনটি?", "o": ["$\begin{bmatrix}-1&-4\\3&-4\end{bmatrix}$", "$\begin{bmatrix}-1&1\\3&3\end{bmatrix}$", "$\begin{bmatrix}6&2\\2&6\end{bmatrix}$", "$\begin{bmatrix}3&1\\1&3\end{bmatrix}$"], "a": 0, "s": "ব.বো.'১৯", "e": "$B=\dfrac{(A+B)-(A-B)}2=\dfrac12\begin{bmatrix}-2&-8\\6&-8\end{bmatrix}=\begin{bmatrix}-1&-4\\3&-4\end{bmatrix}$।"}, {"q": "$A=\begin{bmatrix}2&3-2i\\1+2i&i-2\end{bmatrix}$-এর অনুবন্ধী ম্যাট্রিক্স কোনটি?", "o": ["$\begin{bmatrix}2&3+2i\\1-2i&i+2\end{bmatrix}$", "$\begin{bmatrix}3-2i&2\\i-2&1+2i\end{bmatrix}$", "$\begin{bmatrix}2&1+2i\\3-2i&i-2\end{bmatrix}$", "$\begin{bmatrix}2&3+2i\\1-2i&-i-2\end{bmatrix}$"], "a": 3, "s": "সি.বো.'২৩", "e": "অনুবন্ধীতে শুধু $i$-এর চিহ্ন বদলায়, ট্রান্সপোজ হয় না: $\overline{A}=\begin{bmatrix}2&3+2i\\1-2i&-i-2\end{bmatrix}$।"}, {"q": "$A=\begin{bmatrix}2&1&-1\end{bmatrix}$, $B=\begin{bmatrix}2\\0\\3\end{bmatrix}$ হলে $BA$ কোনটি?", "o": ["$\begin{bmatrix}1\end{bmatrix}$", "$\begin{bmatrix}4\\0\\-3\end{bmatrix}$", "$\begin{bmatrix}4&0&-3\end{bmatrix}$", "$\begin{bmatrix}4&2&-2\\0&0&0\\6&3&-3\end{bmatrix}$"], "a": 3, "s": "ঢা.বো.'২৩", "e": "কলাম $\times$ সারি বলে ফল $3\times3$: $BA=\begin{bmatrix}4&2&-2\\0&0&0\\6&3&-3\end{bmatrix}$।"}, {"q": "$A=\begin{bmatrix}1&-2&3\end{bmatrix}$, $B=\begin{bmatrix}2\\-4\\-1\end{bmatrix}$ হলে $3AB$ কোনটি?", "o": ["$\begin{bmatrix}-27\end{bmatrix}$", "$\begin{bmatrix}-7\end{bmatrix}$", "$\begin{bmatrix}7\end{bmatrix}$", "$\begin{bmatrix}21\end{bmatrix}$"], "a": 3, "s": "ব.বো.'২১", "e": "$AB=\begin{bmatrix}2+8-3\end{bmatrix}=\begin{bmatrix}7\end{bmatrix}$, তাই $3AB=\begin{bmatrix}21\end{bmatrix}$।"}, {"q": "$A=\begin{bmatrix}1&3&5\\2&4&6\\4&6&8\end{bmatrix}$, $B=\begin{bmatrix}1\\2\\3\end{bmatrix}$ হলে $AB$ কোনটি?", "o": ["$\begin{bmatrix}28\\22\\40\end{bmatrix}$", "$\begin{bmatrix}22\\28\\40\end{bmatrix}$", "$\begin{bmatrix}22&28&40\end{bmatrix}$", "$\begin{bmatrix}28&22&40\end{bmatrix}$"], "a": 1, "s": "রা.বো.'২১", "e": "সারি $\times$ কলাম: $1+6+15=22$, $2+8+18=28$, $4+12+24=40$।"}, {"q": "$P=\begin{bmatrix}1&-1\\0&3\end{bmatrix}$ হলে $P^2-2I$ কোনটি?", "o": ["$\begin{bmatrix}1&-4\\0&7\end{bmatrix}$", "$\begin{bmatrix}-1&-4\\0&7\end{bmatrix}$", "$\begin{bmatrix}1&-4\\0&9\end{bmatrix}$", "$\begin{bmatrix}0&-4\\0&8\end{bmatrix}$"], "a": 1, "s": "দি.বো.'২১", "e": "$P^2=\begin{bmatrix}1&-4\\0&9\end{bmatrix}$; কর্ণ থেকে $2$ বিয়োগ করে $P^2-2I=\begin{bmatrix}-1&-4\\0&7\end{bmatrix}$।"}, {"q": "$A=\begin{bmatrix}x+4&8\\2&x-2\end{bmatrix}$-এ $x=3$ হলে $A^2$ কোনটি?", "o": ["$\begin{bmatrix}65&64\\16&17\end{bmatrix}$", "$\begin{bmatrix}49&46\\41&43\end{bmatrix}$", "$\begin{bmatrix}40&48\\52&64\end{bmatrix}$", "$\begin{bmatrix}64&49\\-2&4\end{bmatrix}$"], "a": 0, "s": "রা.বো.'২২", "e": "$x=3$ বসিয়ে $A=\begin{bmatrix}7&8\\2&1\end{bmatrix}$; $A^2=\begin{bmatrix}49+16&56+8\\14+2&16+1\end{bmatrix}=\begin{bmatrix}65&64\\16&17\end{bmatrix}$।"}, {"q": "$A=\begin{bmatrix}a&-a\\a&-a\end{bmatrix}$ হলে $A^2$ কোন ধরনের?", "o": ["অভেদঘাতী", "সমঘাতী", "শূন্যঘাতী", "অভেদক"], "a": 2, "s": "সি.বো.'২৫", "e": "$A^2=\begin{bmatrix}a^2-a^2&-a^2+a^2\\a^2-a^2&-a^2+a^2\end{bmatrix}=0$, তাই শূন্যঘাতী।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch01-anu11';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=29*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
