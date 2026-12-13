@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ১, অনুশীলনী ১.২</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ১: ম্যাট্রিক্স ও নির্ণায়ক</span><span class="exercise">অনুশীলনী ১.২</span></div><div id="timer">28:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$\\begin{vmatrix}1&1&3\\\\0&-1&x\\\\1&-3&3\\end{vmatrix}$-এর $(1,2)$তম অনুরাশি $-3$ হলে $x$ কত?", "o": ["$-12$", "$-3$", "$3$", "$12$"], "a": 2, "s": "য.বো.'১৯", "e": "অনুরাশি $=\\begin{vmatrix}0&x\\\\1&3\\end{vmatrix}=-x=-3$, তাই $x=3$।"}, {"q": "$\\begin{vmatrix}3&2&1\\\\-1&2&m\\\\4&1&0\\end{vmatrix}$-এর $(2,3)$তম অনুরাশি কত?", "o": ["$11$", "$5$", "$-5$", "$-11$"], "a": 2, "s": "দি.বো.'২৩", "e": "২য় সারি ও ৩য় কলাম বাদ দিয়ে অনুরাশি $=\\begin{vmatrix}3&2\\\\4&1\\end{vmatrix}=3-8=-5$; অনুরাশিতে চিহ্ন বদলায় না।"}, {"q": "$A=\\begin{bmatrix}2&3\\\\5&4\\end{bmatrix}$ হলে— (i) $|A|=-7$ (ii) $(1,2)$তম ভুক্তির সহগুণক $5$ (iii) $(2,1)$তম ভুক্তির অনুরাশি $3$। কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 1, "s": "সি.বো.'১৭", "e": "$|A|=8-15=-7$; $(2,1)$তম অনুরাশি $3$; কিন্তু $(1,2)$তম সহগুণক $-5$, তাই i ও iii।"}, {"q": "$\\begin{vmatrix}3&2&4\\\\0&3&6\\\\1&-1&-2\\end{vmatrix}$-এর ক্ষেত্রে— (i) মান $0$ (ii) $(2,3)$তম অনুরাশি $5$ (iii) $(2,1)$তম সহগুণক $0$। কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 1, "s": "য.বো.'২৫", "e": "মান $3(-6+6)-2(0-6)+4(0-3)=0$; $(2,3)$তম অনুরাশি $\\begin{vmatrix}3&2\\\\1&-1\\end{vmatrix}=-5$; $(2,1)$তম সহগুণক $-\\begin{vmatrix}2&4\\\\-1&-2\\end{vmatrix}=0$।"}, {"q": "$\\begin{vmatrix}3&5&-2\\\\-1&6&4\\\\2&-3&7\\end{vmatrix}$-এর $(3,2)$তম ভুক্তির সহগুণক কত?", "o": ["$-30$", "$-10$", "$10$", "$30$"], "a": 1, "s": "ঢা.বো.'২৫", "e": "অনুরাশি $=\\begin{vmatrix}3&-2\\\\-1&4\\end{vmatrix}=12-2=10$; $3+2$ বিজোড় বলে সহগুণক $-10$।"}, {"q": "$A=\\begin{bmatrix}a&0&0\\\\0&b&0\\\\0&0&c\\end{bmatrix}$ হলে $|A|$-এর $(3,3)$তম ভুক্তির সহগুণক কোনটি?", "o": ["$0$", "$ca$", "$bc$", "$ab$"], "a": 3, "s": "চ.বো.'২৫", "e": "৩য় সারি ও ৩য় কলাম বাদ দিলে $\\begin{vmatrix}a&0\\\\0&b\\end{vmatrix}=ab$; $3+3$ জোড় বলে চিহ্ন $+$।"}, {"q": "$\\begin{vmatrix}1&2&5\\\\0&1&2\\\\3&1&x\\end{vmatrix}$-এর $(2,1)$তম সহগুণক $5$ হলে $x$ কত?", "o": ["$0$", "$\\frac52$", "$5$", "$10$"], "a": 0, "s": "ম.বো.'২১", "e": "সহগুণক $=-\\begin{vmatrix}2&5\\\\1&x\\end{vmatrix}=-(2x-5)=5$, তাই $2x=0$, $x=0$।"}, {"q": "$\\begin{vmatrix}3&-4&2\\\\-1&5&6\\\\7&-8&4\\end{vmatrix}$-এর $(1,2)$তম সহগুণক কত?", "o": ["$-184$", "$-46$", "$46$", "$184$"], "a": 2, "s": "সি.বো.'২১", "e": "সহগুণক $=-\\begin{vmatrix}-1&6\\\\7&4\\end{vmatrix}=-(-4-42)=46$।"}, {"q": "$B$ একটি $2\\times2$ ম্যাট্রিক্স এবং $|B|=5$ হলে $|3B|$ কত?", "o": ["$5$", "$15$", "$20$", "$45$"], "a": 3, "s": "দি.বো.'২১", "e": "$2\\times2$ বলে $|3B|=3^2|B|=9\\times5=45$।"}, {"q": "$\\begin{bmatrix}m-2&6\\\\2&m-3\\end{bmatrix}$ ব্যতিক্রমী হলে $m$ কত?", "o": ["$-1,6$", "$-2,-3$", "$1,-6$", "$2,-3$"], "a": 0, "s": "য.বো.'২৫", "e": "ব্যতিক্রমী বলে $(m-2)(m-3)-12=0$, অর্থাৎ $m^2-5m-6=0$, তাই $m=-1,6$।"}, {"q": "$k$-এর কোন মানের জন্য $\\begin{bmatrix}k+1&3\\\\3&k-1\\end{bmatrix}$ বিপরীতযোগ্য নয়?", "o": ["$-3$", "$0$", "$3$", "$\\pm\\sqrt{10}$"], "a": 3, "s": "রা.বো.'২৩", "e": "বিপরীতযোগ্য নয় মানে $(k+1)(k-1)-9=0$, অর্থাৎ $k^2=10$, $k=\\pm\\sqrt{10}$।"}, {"q": "নিচের কোনটি ব্যতিক্রমী ম্যাট্রিক্স?", "o": ["$\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$", "$\\begin{bmatrix}2&-1\\\\6&3\\end{bmatrix}$", "$\\begin{bmatrix}1&2\\\\2&-4\\end{bmatrix}$", "$\\begin{bmatrix}3&6\\\\2&4\\end{bmatrix}$"], "a": 3, "s": "চ.বো.'২৫", "e": "(ঘ)-এর মান $=3\\times4-6\\times2=12-12=0$, তাই ব্যতিক্রমী।"}, {"q": "$\\begin{vmatrix}l+m&1&n\\\\m+n&1&l\\\\n+l&1&m\\end{vmatrix}$-এর মান কোনটি?", "o": ["$(l+m)(m+n)(n+l)$", "$(l+m)(m+n)$", "$1$", "$0$"], "a": 3, "s": "সি.বো.'২৫", "e": "প্রথম ও তৃতীয় কলামের যোগফল সব সারিতে $l+m+n$, তাই কলাম দুটি নির্ভরশীল ও মান $0$।"}, {"q": "$A$ একটি $3\\times3$ ম্যাট্রিক্স এবং $|A|=1$ হলে $|(3A)^{-1}|$ কত?", "o": ["$\\frac1{27}$", "$\\frac19$", "$9$", "$27$"], "a": 0, "s": "ব.বো.'২৩", "e": "$|(3A)^{-1}|=\\dfrac{1}{|3A|}=\\dfrac{1}{3^3|A|}=\\dfrac1{27}$।"}, {"q": "$2\\begin{vmatrix}2&5&x\\\\3&6&y\\\\4&7&z\\end{vmatrix}$ সমান কোনটি?", "o": ["$\\begin{vmatrix}4&10&x\\\\6&12&y\\\\8&14&z\\end{vmatrix}$", "$\\begin{vmatrix}4&10&2x\\\\6&12&2y\\\\8&14&2z\\end{vmatrix}$", "$\\begin{vmatrix}4&7&x+2\\\\6&8&y+2\\\\8&9&z+2\\end{vmatrix}$", "$\\begin{vmatrix}2&10&x\\\\3&12&y\\\\4&14&z\\end{vmatrix}$"], "a": 3, "s": "দি.বো.'১৯", "e": "নির্ণায়ককে $2$ দিয়ে গুণ মানে যেকোনো একটি সারি বা কলামকে $2$ দিয়ে গুণ; (ঘ)-তে দ্বিতীয় কলাম দ্বিগুণ।"}, {"q": "$A=\\begin{bmatrix}1&-1&1\\\\0&1&3\\\\-5&2&-7\\end{bmatrix}$ হলে $|A|$ কত?", "o": ["$-23$", "$-7$", "$-3$", "$7$"], "a": 3, "s": "চ.বো.'২৩", "e": "দ্বিতীয় সারি বরাবর বিস্তৃতি করে $|A|=1\\times(-7+5)-3\\times(2-5)=-2+9=7$।"}, {"q": "$A=\\begin{bmatrix}-1&3\\\\2&5\\end{bmatrix}$ হলে $\\operatorname{adj}A$ কোনটি?", "o": ["$\\begin{bmatrix}5&-3\\\\-2&-1\\end{bmatrix}$", "$\\begin{bmatrix}1&2\\\\3&-5\\end{bmatrix}$", "$\\begin{bmatrix}5&2\\\\3&-1\\end{bmatrix}$", "$\\begin{bmatrix}5&-2\\\\-3&-1\\end{bmatrix}$"], "a": 0, "s": "ঢা.বো.'২৫", "e": "কর্ণের ভুক্তি $-1,5$ অদলবদল করে অন্য দুটি $3,2$-এর চিহ্ন বদলালে $\\operatorname{adj}A=\\begin{bmatrix}5&-3\\\\-2&-1\\end{bmatrix}$।"}, {"q": "$\\begin{bmatrix}5&6\\\\4&5\\end{bmatrix}$-এর বিপরীত ম্যাট্রিক্স কোনটি?", "o": ["$\\begin{bmatrix}-5&4\\\\6&-5\\end{bmatrix}$", "$\\begin{bmatrix}-5&6\\\\4&-5\\end{bmatrix}$", "$\\begin{bmatrix}5&-4\\\\-6&5\\end{bmatrix}$", "$\\begin{bmatrix}5&-6\\\\-4&5\\end{bmatrix}$"], "a": 3, "s": "য.বো.'২৫", "e": "$|A|=25-24=1$ এবং $\\operatorname{adj}A=\\begin{bmatrix}5&-6\\\\-4&5\\end{bmatrix}$, তাই $A^{-1}=\\dfrac11\\operatorname{adj}A$।"}, {"q": "$A^{-1}=\\begin{bmatrix}3&-5\\\\-1&2\\end{bmatrix}$ হলে $A$ কোনটি?", "o": ["$\\begin{bmatrix}-2&5\\\\1&3\\end{bmatrix}$", "$\\begin{bmatrix}2&5\\\\1&3\\end{bmatrix}$", "$\\begin{bmatrix}2&-5\\\\1&3\\end{bmatrix}$", "$\\begin{bmatrix}-2&5\\\\1&-3\\end{bmatrix}$"], "a": 1, "s": "সি.বো.'২৫", "e": "$A=(A^{-1})^{-1}$; $|A^{-1}|=6-5=1$ এবং অ্যাডজয়েন্ট $\\begin{bmatrix}2&5\\\\1&3\\end{bmatrix}$, তাই $A$-ও তাই।"}, {"q": "$A=\\begin{bmatrix}5&0&0\\\\0&6&0\\\\0&0&7\\end{bmatrix}$ হলে $A^{-1}$ কোনটি?", "o": ["$\\begin{bmatrix}\\frac17&0&0\\\\0&\\frac16&0\\\\0&0&\\frac15\\end{bmatrix}$", "$\\frac1{210}\\begin{bmatrix}5&0&0\\\\0&6&0\\\\0&0&7\\end{bmatrix}$", "$\\begin{bmatrix}\\frac15&0&0\\\\0&\\frac16&0\\\\0&0&\\frac17\\end{bmatrix}$", "$\\frac1{210}\\begin{bmatrix}\\frac15&0&0\\\\0&\\frac16&0\\\\0&0&\\frac17\\end{bmatrix}$"], "a": 2, "s": "রা.বো.'২৩", "e": "কর্ণ ম্যাট্রিক্সের বিপরীতে কর্ণের ভুক্তি $5,6,7$-এর অন্যোন্যক $\\frac15,\\frac16,\\frac17$ বসে।"}, {"q": "$x+2y=5$, $3x-y=4$ সমীকরণ জোটে ক্রেমারের নিয়মে $D$ ও $D_x$-এর মান যথাক্রমে—", "o": ["$-7,-13$", "$7,13$", "$-7,13$", "$7,-13$"], "a": 0, "s": "", "e": "$D=\\begin{vmatrix}1&2\\\\3&-1\\end{vmatrix}=-1-6=-7$ এবং $D_x=\\begin{vmatrix}5&2\\\\4&-1\\end{vmatrix}=-5-8=-13$।"}, {"q": "$A=\\begin{bmatrix}2&1\\\\3&5\\end{bmatrix}$, $B=\\begin{bmatrix}2\\\\10\\end{bmatrix}$ এবং $P=\\begin{bmatrix}x\\\\y\\end{bmatrix}$-এর জন্য $AP=B$ হলে $x+y$ কত?", "o": ["$2$", "$8$", "$10$", "$12$"], "a": 0, "s": "ঢা.বো.'২৩", "e": "$P=A^{-1}B=\\dfrac17\\begin{bmatrix}5&-1\\\\-3&2\\end{bmatrix}\\begin{bmatrix}2\\\\10\\end{bmatrix}=\\dfrac17\\begin{bmatrix}0\\\\14\\end{bmatrix}=\\begin{bmatrix}0\\\\2\\end{bmatrix}$, তাই $x+y=0+2=2$।"}, {"q": "$A=3\\begin{bmatrix}1&2\\\\4&-3\\end{bmatrix}$ হলে $|A|$ কত?", "o": ["$33$", "$-11$", "$-33$", "$-99$"], "a": 3, "s": "চ.বো.'২৫", "e": "ভেতরের নির্ণায়ক $=1\\times(-3)-2\\times4=-11$; $2\\times2$ বলে $|A|=3^2\\times(-11)=-99$।"}, {"q": "$A=\\begin{bmatrix}1&2&3\\\\4&5&-6\\\\2&4&6\\end{bmatrix}$ হলে $\\det(A)$ কত?", "o": ["$-48$", "$0$", "$48$", "$60$"], "a": 1, "s": "ব.বো.'২২", "e": "তৃতীয় সারি $=$ প্রথম সারির দ্বিগুণ ($2,4,6=2\\times(1,2,3)$), তাই $\\det(A)=0$।"}, {"q": "$\\begin{bmatrix}p+1&6\\\\4&-8\\end{bmatrix}$ ব্যতিক্রমী হলে $p$-এর মান কোনটি?", "o": ["$-8$", "$-4$", "$4$", "$6$"], "a": 1, "s": "সকল বোর্ড'১৮", "e": "ব্যতিক্রমী বলে $-8(p+1)-6\\times4=0$, অর্থাৎ $-8p-32=0$, তাই $p=-4$।"}, {"q": "$\\begin{bmatrix}x+4&4\\\\-4&x-4\\end{bmatrix}$ অব্যতিক্রমী হওয়ার শর্ত কোনটি?", "o": ["$x\\ne-4$", "$x\\ne0$", "$x\\ne4$", "$x\\ne4\\sqrt2$"], "a": 1, "s": "য.বো.'২৩", "e": "নির্ণায়ক $=(x+4)(x-4)-4\\times(-4)=x^2$; অব্যতিক্রমী হতে $x^2\\ne0$, অর্থাৎ $x\\ne0$।"}, {"q": "$\\begin{bmatrix}1&3&\\lambda+2\\\\2&4&8\\\\3&5&10\\end{bmatrix}$ ব্যতিক্রমী হলে $\\lambda$ কত?", "o": ["$-2$", "$2$", "$4$", "$-4$"], "a": 2, "s": "সি.বো.'২২", "e": "বিস্তৃতি করে নির্ণায়ক $=-2(\\lambda-4)$; ব্যতিক্রমী বলে $-2(\\lambda-4)=0$, তাই $\\lambda=4$।"}, {"q": "$\\begin{bmatrix}k&-2\\\\2&k-4\\end{bmatrix}$ ব্যতিক্রমী হলে $k$ কত?", "o": ["$-4$", "$-2$", "$2$", "$4$"], "a": 2, "s": "দি.বো.'২১", "e": "ব্যতিক্রমী বলে $k(k-4)-(-2)\\times2=k^2-4k+4=(k-2)^2=0$, তাই $k=2$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch01-anu12';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=28*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
