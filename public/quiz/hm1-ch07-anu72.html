@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৭, অনুশীলনী ৭.২</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৭: সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত</span><span class="exercise">অনুশীলনী ৭.২</span></div><div id="timer">22:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$\\sin25^\\circ+\\cos25^\\circ=\\sin65^\\circ+\\cos x^\\circ$ হলে $x=$?", "o": ["$25$", "$50$", "$65$", "$70$"], "a": 2, "s": "রা.বো.'২৫", "e": "$\\sin65^\\circ=\\cos25^\\circ$, তাই $\\cos x^\\circ=\\sin25^\\circ=\\cos65^\\circ$।"}, {"q": "$\\sin65^\\circ+\\cos65^\\circ=$?", "o": ["$\\dfrac{\\sqrt3}{2}\\cos40^\\circ$", "$\\dfrac12\\sin20^\\circ$", "$\\dfrac{\\sqrt3}{2}\\sin40^\\circ$", "$\\sqrt2\\cos20^\\circ$"], "a": 3, "s": "ঢা.বো.'২২", "e": "$\\sin\\theta+\\cos\\theta=\\sqrt2\\cos(\\theta-45^\\circ)$; $\\theta=65^\\circ$ বসালে $\\sqrt2\\cos20^\\circ$।"}, {"q": "$\\sin20^\\circ+\\cos20^\\circ=$?", "o": ["$\\sqrt2\\cos25^\\circ$", "$\\sqrt2\\sin25^\\circ$", "$\\dfrac1{\\sqrt2}\\sin25^\\circ$", "$\\dfrac1{\\sqrt2}\\cos25^\\circ$"], "a": 0, "s": "কু.বো.'২২", "e": "$\\sin\\theta+\\cos\\theta=\\sqrt2\\cos(45^\\circ-\\theta)$; $\\theta=20^\\circ$ বসালে $\\sqrt2\\cos25^\\circ$।"}, {"q": "$\\dfrac{\\sin(45^\\circ+A)+\\sin(45^\\circ-A)}{\\cos(45^\\circ-A)-\\cos(45^\\circ+A)}=$?", "o": ["$\\cot A$", "$-1$", "$1$", "$\\tan A$"], "a": 0, "s": "ব.বো.'২২", "e": "লব $=\\sin(45^\\circ+A)+\\sin(45^\\circ-A)=2\\sin45^\\circ\\cos A$; হর $=2\\sin45^\\circ\\sin A$; ভাগফল $\\cot A$।"}, {"q": "$\\dfrac{\\sin(\\alpha+\\beta)-\\sin(\\alpha-\\beta)}{\\cos(\\alpha-\\beta)-\\cos(\\alpha+\\beta)}=$?", "o": ["$\\cot\\alpha$", "$\\cot\\beta$", "$\\tan\\alpha$", "$\\tan\\beta$"], "a": 0, "s": "কু.বো.'১৯", "e": "লব $=\\sin(\\alpha+\\beta)-\\sin(\\alpha-\\beta)=2\\cos\\alpha\\sin\\beta$; হর $=2\\sin\\alpha\\sin\\beta$; ভাগফল $\\cot\\alpha$।"}, {"q": "$A,B$ সূক্ষ্মকোণ, $\\sin A=\\dfrac1{\\sqrt2}$, $\\sin B=\\dfrac1{\\sqrt3}$ হলে $\\tan(A+B)=$?", "o": ["$\\dfrac{1-\\sqrt2}{1+\\sqrt2}$", "$\\dfrac{1+\\sqrt2}{1-\\sqrt2}$", "$\\dfrac{\\sqrt2-1}{\\sqrt2+1}$", "$\\dfrac{\\sqrt2+1}{\\sqrt2-1}$"], "a": 3, "s": "সি.বো.'১৯", "e": "$\\sin A=\\dfrac1{\\sqrt2}$ হলে $\\tan A=1$; $\\sin B=\\dfrac1{\\sqrt3}$ হলে $\\tan B=\\dfrac1{\\sqrt2}$; $\\tan(A+B)=\\dfrac{1+1/\\sqrt2}{1-1/\\sqrt2}=\\dfrac{\\sqrt2+1}{\\sqrt2-1}$।"}, {"q": "$\\theta$ সূক্ষ্মকোণ, $\\sec\\theta=\\dfrac{13}{12}$ হলে $\\tan\\left(\\dfrac\\pi2-\\theta\\right)=$?", "o": ["$\\dfrac5{12}$", "$\\dfrac5{13}$", "$\\dfrac{13}{5}$", "$\\dfrac{12}{5}$"], "a": 3, "s": "য.বো.'১৯", "e": "$\\tan\\left(\\dfrac\\pi2-\\theta\\right)=\\cot\\theta=\\dfrac{12}{5}$।"}, {"q": "$\\tan\\left(\\dfrac{19\\pi}{2}-\\dfrac\\pi6\\right)=$?", "o": ["$\\sqrt3$", "$\\dfrac1{\\sqrt3}$", "$\\dfrac{\\sqrt3}{2}$", "$\\dfrac12$"], "a": 0, "s": "রা.বো.'২৩", "e": "$\\dfrac{19\\pi}2-\\dfrac\\pi6=\\dfrac{28\\pi}3=9\\pi+\\dfrac\\pi3$; $\\tan\\left(9\\pi+\\dfrac\\pi3\\right)=\\tan\\dfrac\\pi3=\\sqrt3$।"}, {"q": "$A+B=\\dfrac\\pi2$ হলে কোনটি সঠিক?", "o": ["$\\tan A=\\tan B$", "$\\tan A=-\\tan B$", "$\\tan A\\tan B=-1$", "$\\tan A\\tan B=1$"], "a": 3, "s": "চ.বো.'২৩", "e": "$B=\\dfrac\\pi2-A$ হলে $\\tan B=\\tan\\left(\\dfrac\\pi2-A\\right)=\\cot A$; তাই $\\tan A\\tan B=1$।"}, {"q": "$\\triangle ABC$-এ $\\cos A=\\sin B-\\cos C$ এবং $C\\ne\\dfrac\\pi2$ হলে $\\angle A=$?", "o": ["$\\dfrac\\pi4$", "$\\dfrac\\pi3$", "$\\dfrac\\pi6$", "$\\dfrac\\pi2$"], "a": 3, "s": "য.বো.'২২", "e": "$\\cos A=\\sin B-\\cos C$ থেকে $\\cos A+\\cos C=\\sin B$; বামপক্ষ $2\\cos\\dfrac{A+C}2\\cos\\dfrac{A-C}2$, ডানপক্ষ $2\\sin\\dfrac B2\\cos\\dfrac B2$; $A+C=\\pi-B$ বসিয়ে $\\sin\\dfrac B2\\cos\\dfrac{A-C}2=\\sin\\dfrac B2\\cos\\dfrac B2$; $C\\ne\\dfrac\\pi2$ বলে $\\cos\\dfrac{A-C}2=\\cos\\dfrac B2$, অর্থাৎ $A-C=B$ বা $A=B+C$; $A+B+C=\\pi$ থেকে $A=\\dfrac\\pi2$।"}, {"q": "$A+B+C=\\dfrac{3\\pi}{2}$ হলে $\\operatorname{cosec}(B+C)=$?", "o": ["$-\\sec A$", "$\\sec A$", "$-\\operatorname{cosec}A$", "$\\operatorname{cosec}A$"], "a": 0, "s": "রা.বো.'১৯", "e": "$B+C=\\dfrac{3\\pi}2-A$; $\\operatorname{cosec}(B+C)=\\operatorname{cosec}\\left(\\dfrac{3\\pi}2-A\\right)=-\\sec A$।"}, {"q": "$2\\alpha+2\\beta+2\\gamma=\\pi$ হলে $\\operatorname{cosec}(\\alpha+\\gamma)=$?", "o": ["$-\\operatorname{cosec}\\beta$", "$\\operatorname{cosec}\\beta$", "$-\\sec\\beta$", "$\\sec\\beta$"], "a": 3, "s": "কু.বো.'১৯", "e": "$\\alpha+\\gamma=\\dfrac\\pi2-\\beta$; $\\operatorname{cosec}(\\alpha+\\gamma)=\\operatorname{cosec}\\left(\\dfrac\\pi2-\\beta\\right)=\\sec\\beta$।"}, {"q": "$A=40^\\circ$, $B=50^\\circ$ হলে\\\\ i. $\\cos2A=\\sin10^\\circ$\\\\ ii. $\\sin(A-B)=\\sin10^\\circ$\\\\ iii. $\\cot(A+B)=\\tan0^\\circ$", "o": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "a": 2, "s": "য.বো.'১৯", "e": "$A+B=90^\\circ$ বলে $\\cot(A+B)=\\cot90^\\circ=0$, $\\tan0^\\circ=0$ (iii সঠিক); $\\cos2A=\\cos80^\\circ=\\sin10^\\circ$ (i সঠিক); $\\sin(A-B)=\\sin(-10^\\circ)=-\\sin10^\\circ$ (ii ভুল)।"}, {"q": "$A+B+C=\\dfrac\\pi2$ হলে $\\sec(B+C)=$?", "o": ["$\\sec A$", "$-\\operatorname{cosec}A$", "$\\operatorname{cosec}A$", "$-\\sec A$"], "a": 2, "s": "য.বো.'১৭", "e": "$B+C=\\dfrac\\pi2-A$; $\\sec(B+C)=\\sec\\left(\\dfrac\\pi2-A\\right)=\\operatorname{cosec}A$।"}, {"q": "$(1+\\tan50^\\circ)(1-\\tan5^\\circ)=$?", "o": ["$-2$", "$-1$", "$1$", "$2$"], "a": 3, "s": "রা.বো.'২৫", "e": "$50^\\circ-5^\\circ=45^\\circ$ ধরে $\\tan(50^\\circ-5^\\circ)=\\dfrac{\\tan50^\\circ-\\tan5^\\circ}{1+\\tan50^\\circ\\tan5^\\circ}=1$; সাজালে $(1+\\tan50^\\circ)(1-\\tan5^\\circ)=2$।"}, {"q": "$\\dfrac{1-\\tan25^\\circ}{1+\\tan25^\\circ}=$?", "o": ["$\\tan25^\\circ$", "$\\cot20^\\circ$", "$\\cot70^\\circ$", "$\\tan50^\\circ$"], "a": 2, "s": "রা.বো.'২৫", "e": "$\\dfrac{1-\\tan25^\\circ}{1+\\tan25^\\circ}=\\tan(45^\\circ-25^\\circ)=\\tan20^\\circ=\\cot70^\\circ$।"}, {"q": "$\\tan75^\\circ-\\tan30^\\circ-\\tan75^\\circ\\tan30^\\circ=$?", "o": ["$-1$", "$1$", "$\\sqrt3$", "$0$"], "a": 1, "s": "য.বো.'২৫", "e": "$\\tan(75^\\circ-30^\\circ)=1$ থেকে $\\tan75^\\circ-\\tan30^\\circ=1+\\tan75^\\circ\\tan30^\\circ$; তাই রাশি $=1$।"}, {"q": "$f(\\theta)=\\dfrac{1-\\tan\\theta}{1+\\tan\\theta}$ হলে $f\\left(\\dfrac\\pi4-\\theta\\right)=$?", "o": ["$\\sin\\theta$", "$\\cos\\theta$", "$\\tan\\theta$", "$\\sec\\theta$"], "a": 2, "s": "ম.বো.'২৫", "e": "$f(\\theta)=\\dfrac{1-\\tan\\theta}{1+\\tan\\theta}=\\tan\\left(\\dfrac\\pi4-\\theta\\right)$; তাই $f\\left(\\dfrac\\pi4-\\theta\\right)=\\tan\\theta$।"}, {"q": "$\\dfrac{1+\\tan30^\\circ}{1-\\tan30^\\circ}=$?", "o": ["$\\cos15^\\circ$", "$\\tan15^\\circ$", "$\\cos75^\\circ$", "$\\tan75^\\circ$"], "a": 3, "s": "য.বো.'২৩", "e": "$\\dfrac{1+\\tan30^\\circ}{1-\\tan30^\\circ}=\\tan(45^\\circ+30^\\circ)=\\tan75^\\circ$।"}, {"q": "$\\dfrac{1+\\tan26^\\circ}{1-\\tan26^\\circ}=$?", "o": ["$\\tan71^\\circ$", "$\\tan19^\\circ$", "$\\cot71^\\circ$", "$\\cot26^\\circ$"], "a": 0, "s": "দি.বো.'১৯", "e": "$\\dfrac{1+\\tan26^\\circ}{1-\\tan26^\\circ}=\\tan(45^\\circ+26^\\circ)=\\tan71^\\circ$।"}, {"q": "$\\dfrac{2\\tan\\left(\\frac\\pi4+\\frac{x}{2}\\right)}{1-\\tan^2\\left(\\frac\\pi4+\\frac{x}{2}\\right)}=$?", "o": ["$\\tan x$", "$\\cot x$", "$-\\tan x$", "$-\\cot x$"], "a": 3, "s": "ঢা.বো.'২৫", "e": "$\\dfrac{2\\tan\\left(\\dfrac\\pi4+\\dfrac x2\\right)}{1-\\tan^2\\left(\\dfrac\\pi4+\\dfrac x2\\right)}=\\tan\\left(\\dfrac\\pi2+x\\right)=-\\cot x$।"}, {"q": "$\\dfrac{2\\tan(45^\\circ+x)}{1+\\tan^2(45^\\circ+x)}=$?", "o": ["$\\cos2x$", "$\\sin2x$", "$\\cot2x$", "$\\tan2x$"], "a": 0, "s": "য.বো.'২৩", "e": "$\\sin2A=\\dfrac{2\\tan A}{1+\\tan^2A}$; এখানে $2A=90^\\circ+2x$ বলে $\\sin(90^\\circ+2x)=\\cos2x$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch07-anu72';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=22*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
