@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৬, অনুশীলনী ৬.২</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৬: ত্রিকোণমিতিক অনুপাত</span><span class="exercise">অনুশীলনী ৬.২</span></div><div id="timer">21:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$\\operatorname{cosec}x=\\sqrt5$, $\\cot x=-2$ হলে কোনটি সত্য?", "o": ["$\\tan x=\\dfrac2{\\sqrt5}$", "$\\sin x=-\\dfrac1{\\sqrt5}$", "$\\sec x=\\dfrac{\\sqrt5}2$", "$\\cos x=-\\dfrac2{\\sqrt5}$"], "a": 3, "s": "রা.বো.'২৫", "e": "$\\sin x=\\dfrac1{\\sqrt5}$, $\\cos x=\\cot x\\sin x=-\\dfrac2{\\sqrt5}$।"}, {"q": "$\\dfrac\\pi2<\\alpha<\\pi$, $\\sin\\alpha=\\dfrac23$ হলে— i. $\\cos\\alpha=\\dfrac{\\sqrt5}3$ ii. $\\cot^2\\alpha=\\dfrac54$ iii. $\\sec\\alpha\\tan\\alpha=\\dfrac65$। কোনটি সঠিক?", "o": ["i ও iii", "i ও ii", "ii ও iii", "i, ii ও iii"], "a": 2, "s": "কু.বো.'২৫", "e": "$\\cos^2\\alpha=1-\\dfrac49=\\dfrac59$; ২য় চতুর্ভাগে $\\cos\\alpha=-\\dfrac{\\sqrt5}3$, $\\cot^2\\alpha=\\dfrac{5/9}{4/9}=\\dfrac54$, $\\sec\\alpha\\tan\\alpha=\\left(-\\dfrac3{\\sqrt5}\\right)\\left(-\\dfrac2{\\sqrt5}\\right)=\\dfrac65$।"}, {"q": "$\\cos\\theta=-\\dfrac{12}{13}$, $\\pi<\\theta<\\dfrac{3\\pi}2$ হলে $\\tan\\theta$ কত?", "o": ["$-\\dfrac5{12}$", "$-\\dfrac{12}5$", "$\\dfrac5{12}$", "$\\dfrac{12}5$"], "a": 2, "s": "কু.বো.'২৩", "e": "$\\sin\\theta=-\\dfrac5{13}$ (৩য় চতুর্ভাগ); $\\tan\\theta=\\dfrac{-5/13}{-12/13}=\\dfrac5{12}$।"}, {"q": "$\\dfrac\\pi2<\\theta<\\pi$, $\\sin\\theta=\\dfrac35$ হলে $\\cos\\theta$ কত?", "o": ["$-\\dfrac45$", "$-\\dfrac34$", "$\\dfrac34$", "$\\dfrac45$"], "a": 0, "s": "চ.বো.'২৩", "e": "$\\cos^2\\theta=1-\\dfrac9{25}=\\dfrac{16}{25}$; ২য় চতুর্ভাগে $\\cos\\theta=-\\dfrac45$।"}, {"q": "$\\sin\\theta$ ও $\\cos\\theta$ উভয়ই ঋণাত্মক হলে $\\theta$ কোন চতুর্ভাগে অবস্থিত?", "o": ["১ম চতুর্ভাগে", "২য় চতুর্ভাগে", "৩য় চতুর্ভাগে", "৪র্থ চতুর্ভাগে"], "a": 2, "s": "দি.বো.'১৭", "e": "৩য় চতুর্ভাগে শুধু $\\tan\\theta$ ও $\\cot\\theta$ ধনাত্মক; $\\sin\\theta,\\cos\\theta$ ঋণাত্মক।"}, {"q": "$\\sec(270^\\circ+\\theta)$-এর মান কোনটি?", "o": ["$-\\operatorname{cosec}\\theta$", "$\\operatorname{cosec}\\theta$", "$-\\sec\\theta$", "$\\sec\\theta$"], "a": 1, "s": "চ.বো.'১৭", "e": "$\\cos(270^\\circ+\\theta)=\\sin\\theta$, তাই $\\sec(270^\\circ+\\theta)=\\operatorname{cosec}\\theta$।"}, {"q": "$\\cot\\theta=\\dfrac34$, $\\cos\\theta$ ঋণাত্মক হলে $\\sin\\theta$ কত?", "o": ["$\\dfrac45$", "$\\dfrac54$", "$-\\dfrac45$", "$\\dfrac13$"], "a": 2, "s": "সি.বো.'২৩", "e": "ভূমি $3$, লম্ব $4$, অতিভুজ $5$; ৩য় চতুর্ভাগে $\\sin\\theta=-\\dfrac45$।"}, {"q": "$\\cot\\theta=\\dfrac43$, $\\pi<\\theta<\\dfrac{3\\pi}2$ হলে— i. $\\sin\\theta=\\dfrac35$ ii. $\\cos^2\\theta=\\dfrac{16}{25}$ iii. $\\operatorname{cosec}\\theta\\sec\\theta=\\dfrac{25}{12}$। কোনটি সঠিক?", "o": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "a": 1, "s": "দি.বো.'২৩", "e": "$\\sin\\theta=-\\dfrac35$, $\\cos\\theta=-\\dfrac45$; $\\cos^2\\theta=\\dfrac{16}{25}$, $\\operatorname{cosec}\\theta\\sec\\theta=\\left(-\\dfrac53\\right)\\left(-\\dfrac54\\right)=\\dfrac{25}{12}$।"}, {"q": "$\\cot\\theta=\\dfrac34$, $\\pi<\\theta<\\dfrac{3\\pi}2$ হলে $\\sec\\theta$ কত?", "o": ["$-\\dfrac53$", "$-\\dfrac54$", "$\\dfrac54$", "$\\dfrac53$"], "a": 1, "s": "দি.বো.'২২", "e": "$\\cos\\theta=-\\dfrac45$, তাই $\\sec\\theta=-\\dfrac54$।"}, {"q": "$\\dfrac\\pi2<\\theta<\\pi$, $\\sin\\theta=\\dfrac35$ হলে— i. $\\cos\\theta=\\dfrac23$ ii. $\\tan^2\\theta=\\dfrac9{16}$ iii. $\\sec\\theta\\tan\\theta=\\dfrac{15}{16}$। কোনটি সঠিক?", "o": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "a": 1, "s": "য.বো.'১৯", "e": "$\\cos\\theta=-\\dfrac45$, $\\tan\\theta=-\\dfrac34$; $\\tan^2\\theta=\\dfrac9{16}$, $\\sec\\theta\\tan\\theta=\\left(-\\dfrac54\\right)\\left(-\\dfrac34\\right)=\\dfrac{15}{16}$।"}, {"q": "$\\cot x=\\dfrac54$, $\\pi<x<\\dfrac{3\\pi}2$ হলে $\\sin x$ কত?", "o": ["$-\\dfrac{\\sqrt{41}}4$", "$\\dfrac{\\sqrt{41}}4$", "$-\\dfrac4{\\sqrt{41}}$", "$\\dfrac5{\\sqrt{41}}$"], "a": 2, "s": "কু.বো.'১৯", "e": "অতিভুজ $\\sqrt{41}$, ৩য় চতুর্ভাগে $\\sin$ ঋণাত্মক।"}, {"q": "$\\cot\\theta=\\dfrac{12}5$, $\\pi<\\theta<\\dfrac{3\\pi}2$ হলে $\\sin\\theta$ কত?", "o": ["$\\dfrac5{13}$", "$-\\dfrac5{13}$", "$\\dfrac{12}{13}$", "$-\\dfrac{12}{13}$"], "a": 1, "s": "ব.বো.'১৯", "e": "ভূমি $12$, লম্ব $5$, অতিভুজ $13$; ৩য় চতুর্ভাগে $\\sin\\theta=-\\dfrac5{13}$।"}, {"q": "$\\cos\\theta=\\dfrac{12}{13}$, $0^\\circ<\\theta<\\dfrac\\pi2$ হলে $\\tan\\theta$ কত?", "o": ["$\\dfrac{25}{144}$", "$\\dfrac5{12}$", "$\\dfrac{13}{12}$", "$\\dfrac{12}5$"], "a": 1, "s": "দি.বো.'১৯", "e": "$\\sin\\theta=\\dfrac5{13}$, $\\tan\\theta=\\dfrac5{12}$।"}, {"q": "$\\tan\\theta=\\dfrac5{12}$, $\\cos\\theta$ ধনাত্মক হলে $\\sin\\theta$ কত?", "o": ["$-\\dfrac5{13}$", "$\\dfrac5{13}$", "$-\\dfrac{12}{13}$", "$\\dfrac{12}{13}$"], "a": 1, "s": "চ.বো.'১৭", "e": "লম্ব $5$, ভূমি $12$, অতিভুজ $13$; ১ম চতুর্ভাগে $\\sin\\theta=\\dfrac5{13}$।"}, {"q": "সমকোণী ত্রিভুজে লম্ব $2$, ভূমি $1$, ভূমির কোণ $\\theta$, শীর্ষের কোণ $\\alpha$ হলে— i. $\\tan\\theta=2$ ii. $\\sin\\alpha=\\dfrac1{\\sqrt5}$ iii. $\\sec\\alpha=\\sqrt5$। কোনটি সঠিক?", "o": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "a": 0, "s": "রা.বো.'১৯", "e": "অতিভুজ $\\sqrt5$; $\\sec\\alpha=\\dfrac{\\sqrt5}2$, তাই iii ভুল।"}, {"q": "$\\triangle ABC$-তে $\\angle B=90^\\circ$, $\\theta=\\angle C$, $\\varphi=\\angle A$, $2AB=BC$ হলে $\\sin\\theta$ কত?", "o": ["$\\sin\\varphi$", "$2\\sin\\varphi$", "$\\dfrac12\\sin\\varphi$", "$\\dfrac14\\sin\\varphi$"], "a": 2, "s": "চ.বো.'১৯", "e": "$\\sin\\theta=\\dfrac{AB}{AC}$, $\\sin\\varphi=\\dfrac{BC}{AC}=\\dfrac{2AB}{AC}$।"}, {"q": "একই ত্রিভুজে $AB=3$, $BC=4$ হলে $\\cos\\theta+\\cos\\varphi$ কত?", "o": ["$\\dfrac58$", "$\\dfrac57$", "$\\dfrac75$", "$\\dfrac85$"], "a": 2, "s": "চ.বো.'১৯", "e": "$AC=5$; $\\cos\\theta+\\cos\\varphi=\\dfrac45+\\dfrac35=\\dfrac75$।"}, {"q": "$\\operatorname{cosec}\\theta=\\dfrac{13}{5}$, $\\dfrac\\pi2<\\theta<\\pi$ হলে $\\tan\\theta$ কত?", "o": ["$\\dfrac5{12}$", "$-\\dfrac5{12}$", "$\\dfrac{12}{5}$", "$-\\dfrac{12}{5}$"], "a": 1, "s": "সকল বোর্ড'১৮", "e": "$\\sin\\theta=\\dfrac5{13}$; ২য় চতুর্ভাগে $\\cos\\theta=-\\dfrac{12}{13}$, তাই $\\tan\\theta=-\\dfrac5{12}$।"}, {"q": "$\\operatorname{cosec}(-2580^\\circ)$-এর মান কত?", "o": ["$-\\dfrac2{\\sqrt3}$", "$-\\dfrac{\\sqrt3}{2}$", "$\\dfrac2{\\sqrt3}$", "$\\dfrac{\\sqrt3}{2}$"], "a": 0, "s": "য.বো.'১৭", "e": "$-2580^\\circ+7\\times360^\\circ=-60^\\circ$; $\\operatorname{cosec}(-60^\\circ)=-\\dfrac2{\\sqrt3}$।"}, {"q": "$\\operatorname{cosec}(-660^\\circ)$-এর মান কত?", "o": ["$-\\dfrac2{\\sqrt3}$", "$-\\dfrac{\\sqrt3}{2}$", "$\\dfrac2{\\sqrt3}$", "$\\dfrac{\\sqrt3}{2}$"], "a": 2, "s": "রা.বো.'১৭", "e": "$-660^\\circ+720^\\circ=60^\\circ$; $\\operatorname{cosec}60^\\circ=\\dfrac2{\\sqrt3}$।"}, {"q": "$\\sin^4\\theta-\\cos^4\\theta$ সমান—", "o": ["$1+2\\sin^2\\theta$", "$1+2\\cos^2\\theta$", "$2\\sin^2\\theta-1$", "$2\\cos^2\\theta-1$"], "a": 2, "s": "ম.বো.'২২", "e": "$(\\sin^2\\theta-\\cos^2\\theta)(\\sin^2\\theta+\\cos^2\\theta)=\\sin^2\\theta-(1-\\sin^2\\theta)=2\\sin^2\\theta-1$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch06-anu62';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=21*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
