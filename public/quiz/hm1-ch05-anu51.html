@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৪, অনুশীলনী ৫.১</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৫: বিন্যাস ও সমাবেশ</span><span class="exercise">অনুশীলনী ৫.১</span></div><div id="timer">25:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[
+{q:'$0!$-এর মান কোনটি?',o:['$-1$','$0$','$1$','$\\infty$'],a:2,s:'সকল বোর্ড\'১৮',e:'সংজ্ঞা অনুযায়ী $0!=1$।'},
+{q:'$\\dfrac1{0!}$-এর মান কোনটি?',o:['$0$','$1$','অসংজ্ঞায়িত','$\\infty$'],a:1,s:'চ.বো.\'১৭',e:'$0!=1$, তাই $\\dfrac1{0!'},
+{q:'$\\dfrac{3n!}{4!(n-1)!}=4$ হলে $n$-এর মান কোনটি?',o:['$\\dfrac{16}3$','$\\dfrac{32}3$','$16$','$32$'],a:3,s:'য.বো.\'১৯',e:'$\\dfrac{3n'},
+{q:'$6$ জন ছাত্র $4$ আসনের একটি বেঞ্চে কতভাবে বসতে পারে?',o:['${}^6C_4$','${}^6P_4$','$4!$','$6!$'],a:1,s:'চ.বো.\'১৭',e:'আসনে বসার ক্ষেত্রে ক্রম গুরুত্বপূর্ণ, তাই ${'},
+{q:'$8$টি ভিন্ন ভিন্ন পতাকা থেকে প্রতিবারে $5$টি পতাকা সারিতে সাজিয়ে কতগুলি সংকেত দেওয়া যায়?',o:['${}^8C_5$','${}^8P_5$','$5!$','$8!$'],a:1,s:'ব.বো.\'১৭',e:'সংকেতে ক্রম গুরুত্বপূর্ণ, তাই ${'},
+{q:'BANANA শব্দটির সবগুলি বর্ণ ব্যবহার করে কতগুলি শব্দ গঠন করা যায়?',o:['$720$','$120$','$60$','$6$'],a:2,s:'ঢা.বো.\'১৭',e:'বর্ণ $6$টি, $A$ আছে $3$টি ও $N$ আছে $2$টি; $\\dfrac{6!'},
+{q:'SESIP শব্দটির সবগুলি বর্ণ ব্যবহার করে কতগুলি শব্দ গঠন করা যায়?',o:['$30$','$60$','$120$','$720$'],a:1,s:'রা.বো.\'১৭',e:'বর্ণ $5$টি, $S$ আছে $2$টি; $\\dfrac{5!'},
+{q:'Destination শব্দটির সবগুলি বর্ণ একত্রে নিয়ে বিন্যাস সংখ্যা কোনটি?',o:['$\\dfrac{11!','2!}$','$\\dfrac{11!','2!\\,2!\\,2!}$}{$\\dfrac{11!}{3!}$}{$11!$'],a:1,s:'চ.বো.\'১৭',e:'বর্ণ $11$টি; $t,i,n$ প্রতিটি $2$টি করে আছে, তাই $\\dfrac{11!'},
+{q:'algebra শব্দটির বর্ণগুলিকে কত প্রকারে সাজানো যায় যাতে স্বরবর্ণগুলি একত্রে থাকে?',o:['$120$','$180$','$360$','$720$'],a:2,s:'য.বো.\'১৭',e:'স্বরবর্ণ একত্রে একটি ধরলে বর্ণ $5$টি, সাজানো $5!$ উপায়ে; স্বরবর্ণ নিজেদের মধ্যে $\\dfrac{3!'},
+{q:'ABSCISSA শব্দটির অক্ষরগুলোকে কতভাবে পুনর্বিন্যাস করা যায়?',o:['$719$','$3359$','$3360$','$20159$'],a:1,s:'ঢা.বো.\'১৯',e:'মোট বিন্যাস $\\dfrac{8!'},
+{q:'AMERICA শব্দটির সবগুলো অক্ষর একত্রে নিয়ে কত প্রকারে পুনর্বিন্যাস করা যায়?',o:['$2519$','$2520$','$5039$','$5040$'],a:0,s:'রা.বো.\'১৯',e:'মোট বিন্যাস $\\dfrac{7!'},
+{q:'KOMILLA শব্দের অক্ষরগুলিকে কত প্রকারে সাজানো যায়?',o:['$5250$','$5040$','$2520$','$2502$'],a:2,s:'দি.বো.\'১৯',e:'বর্ণ $7$টি, $L$ আছে $2$টি; $\\dfrac{7!'},
+{q:'DOMAIN শব্দটির ক্ষেত্রে (i) পুনর্বিন্যাস সংখ্যা $=719$ (ii) স্বরবর্ণের অবস্থান পরিবর্তন না করে বিন্যাস সংখ্যা $=6$ (iii) সমাবেশ সংখ্যা $=6!$। নিচের কোনটি সঠিক?',o:['i ও ii','ii ও iii','i ও iii','i, ii ও iii'],a:0,s:'কু.বো.\'১৯',e:'সব বর্ণ ভিন্ন, বিন্যাস $6!=720$, পুনর্বিন্যাস $719$; স্বরবর্ণ স্থির রেখে ব্যঞ্জনবর্ণ $3!=6$ উপায়ে সাজে। $6!$ বিন্যাস সংখ্যা, সমাবেশ নয়।'},
+{q:'স্বরবর্ণগুলোর স্থান পরিবর্তন না করে DIFFERENT শব্দটির বর্ণগুলো দ্বারা পুনর্বিন্যাসের সংখ্যা কোনটি?',o:['$720$','$719$','$360$','$359$'],a:3,s:'দি.বো.\'১৭',e:'ব্যঞ্জনবর্ণ $6$টি, $F$ আছে $2$টি; সাজানো $\\dfrac{6!'},
+{q:'COMBINATION শব্দটির স্বরবর্ণের অবস্থান পরিবর্তন না করে পুনর্বিন্যাস সংখ্যা কত?',o:['$720$','$719$','$360$','$359$'],a:3,s:'ব.বো.\'১৯',e:'ব্যঞ্জনবর্ণ $6$টি, $N$ আছে $2$টি; সাজানো $\\dfrac{6!'},
+{q:'প্রত্যেক অঙ্ককে প্রত্যেক সংখ্যায় কেবলমাত্র একবার ব্যবহার করে $3,4,5,6,7$ অঙ্কগুলি দ্বারা পাঁচ অঙ্কের কতগুলি অর্থপূর্ণ সংখ্যা গঠন করা যায় যেখানে প্রত্যেক ক্ষেত্রে $4$ ও $6$ যথাক্রমে দ্বিতীয় ও চতুর্থ স্থানে বসবে?',o:['$120$','$60$','$12$','$6$'],a:3,s:'কু.বো.\'১৭',e:'দ্বিতীয় ও চতুর্থ স্থান নির্দিষ্ট; বাকি $3$টি অঙ্ক $3!=6$ উপায়ে সাজে।'},
+{q:'কোনো শর্ত ছাড়া $0,1,7,1,1,2$ অঙ্কগুলো দ্বারা ছয় অঙ্কের কতগুলো সংখ্যা গঠন করা যাবে?',o:['$100$','$120$','$300$','$720$'],a:0,s:'য.বো.\'১৯',e:'সব সাজানো $\\dfrac{6!'},
+{q:'$0,1,2$ অঙ্কগুলোর প্রত্যেকটি প্রতি সংখ্যায় একবার মাত্র ব্যবহার করে তিন অঙ্কবিশিষ্ট কতগুলো অর্থপূর্ণ সংখ্যা গঠন করা যায়?',o:['$2$','$3$','$4$','$6$'],a:2,s:'সি.বো.\'১৯',e:'প্রথম স্থানে $0$ বাদে $2$টি অঙ্ক, বাকি দুই স্থানে $2!$ উপায়ে; মোট $2\\times2!=4$টি।'},
+{q:'প্রত্যেক অঙ্ক কেবল একবার ব্যবহার করে $2,3,4,5$ দ্বারা কতগুলি চার অঙ্কের বিজোড় সংখ্যা গঠন করা যাবে?',o:['$6$','$12$','$24$','$48$'],a:1,s:'',e:'একক স্থানে $3$ বা $5$, $2$ উপায়ে; বাকি তিন অঙ্ক $3!$ উপায়ে, মোট $12$টি।'},
+{q:'$1,2,3,4,5$ অঙ্কগুলির (i) সবগুলি দ্বারা গঠিত সংখ্যা $120$টি (ii) পুনরাবৃত্তি না করে চার অঙ্কের সংখ্যা $120$টি (iii) পুনরাবৃত্তি সহকারে তিন অঙ্কের সংখ্যা $125$টি। কোনটি সঠিক?',o:['i ও ii','ii ও iii','i ও iii','i, ii ও iii'],a:3,s:'',e:'যথাক্রমে $5!$, ${'},
+{q:'মোবাইলের শেষ তিনটি ডিজিট ভুলে গেলে কত প্রকারে চেষ্টা করলে অন্তত একবার সংযোগ পাওয়া যাবে?',o:['$10^9$','$9^{10}$','$3^{10}$','$10^3$'],a:3,s:'য.বো.\'১৯',e:'প্রতিটি ডিজিট $10$ উপায়ে বসতে পারে; সম্ভাব্য সংখ্যা $10^3$টি।'},
+{q:'$1,2,4,6,8,9$ অঙ্কগুলি পুনরাবৃত্তি সহ ব্যবহার করে তিন অঙ্কের কতগুলো সংখ্যা তৈরি করা যাবে?',o:['$120$','$216$','$60$','$36$'],a:1,s:'',e:'প্রতিটি স্থানে $6$টি করে অঙ্ক বসতে পারে; $6^3=216$টি।'},
+{q:'$10$ জন কর্মী প্রধান কর্মকর্তার আসন নির্দিষ্ট রেখে গোল টেবিলের চারপাশে কতভাবে বসতে পারে?',o:['$9!$','$10!$','$\\dfrac{9!','2}$}{$\\dfrac{10!}{2}$'],a:0,s:'',e:'একজনের আসন নির্দিষ্ট থাকলে বাকি $9$ জন $9!$ উপায়ে বসতে পারে।'},
+{q:'$8$টি ভিন্ন ধরনের মুক্তা দিয়ে কত রকমে হার তৈরি করা যায়?',o:['$7!$','$8!$','$\\dfrac{7!','2}$}{$\\dfrac{8!}{2}$'],a:2,s:'',e:'চক্রবিন্যাস $(8-1)!$; হার উল্টে দিলেও একই বলে $2$ দিয়ে ভাগ, $\\dfrac{7!'},
+{q:'পুনরাবৃত্তি না করে $6$টি বর্ণের পাসওয়ার্ডের প্রথম বর্ণ $M$ হলে কত প্রকারে পাসওয়ার্ড দেওয়া যায়?',o:['${}^{25}P_5$','${}^{25}P_6$','${}^{26}P_5$','${}^{26}P_6$'],a:0,s:'',e:'প্রথম বর্ণ নির্দিষ্ট; বাকি $5$টি বর্ণ বাকি $25$টি থেকে ক্রমসহ বাছাই ${'}
+];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch05-anu51';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=25*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
