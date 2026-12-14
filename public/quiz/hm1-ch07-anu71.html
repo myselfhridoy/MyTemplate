@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৬, অনুশীলনী ৭.১</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৭: সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত</span><span class="exercise">অনুশীলনী ৭.১</span></div><div id="timer">12:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$\\operatorname{cosec}(270^\\circ-\\theta)=$?", "o": ["$-\\sin\\theta$", "$\\sin\\theta$", "$\\operatorname{cosec}\\theta$", "$-\\sec\\theta$"], "a": 3, "s": "ঢা.বো.'২৫", "e": "$\\operatorname{cosec}(270^\\circ-\\theta)=-\\sec\\theta$।"}, {"q": "$\\operatorname{cosec}x=\\sqrt5$, $\\cot x=-2$ হলে কোনটি সত্য?", "o": ["$\\tan x=\\dfrac{2}{\\sqrt5}$", "$\\sin x=-\\dfrac1{\\sqrt5}$", "$\\sec x=\\dfrac{\\sqrt5}{2}$", "$\\cos x=-\\dfrac2{\\sqrt5}$"], "a": 3, "s": "রা.বো.'২৫", "e": "$\\sin x=\\dfrac1{\\sqrt5}$, $\\cos x=\\cot x\\sin x=-\\dfrac2{\\sqrt5}$।"}, {"q": "$\\dfrac\\pi2<\\alpha<\\pi$, $\\sin\\alpha=\\dfrac23$ হলে\\\\ i. $\\cos\\alpha=\\dfrac{\\sqrt5}{3}$\\\\ ii. $\\cot^2\\alpha=\\dfrac54$\\\\ iii. $\\sec\\alpha\\tan\\alpha=\\dfrac65$", "o": ["i ও iii", "i ও ii", "ii ও iii", "i, ii ও iii"], "a": 2, "s": "কু.বো.'২৫", "e": "দ্বিতীয় চতুর্ভাগে $\\cos\\alpha=-\\dfrac{\\sqrt5}{3}$।"}, {"q": "$\\dfrac\\pi2<\\theta<\\pi$, $\\sin\\theta=\\dfrac35$ হলে $\\cos\\theta=$?", "o": ["$-\\dfrac45$", "$-\\dfrac34$", "$\\dfrac34$", "$\\dfrac45$"], "a": 0, "s": "চ.বো.'২৩", "e": "দ্বিতীয় চতুর্ভাগে $\\cos$ ঋণাত্মক, মান $\\dfrac45$।"}, {"q": "$\\cot\\theta=\\dfrac34$ এবং $\\cos\\theta$ ঋণাত্মক হলে $\\sin\\theta=$?", "o": ["$\\dfrac45$", "$\\dfrac54$", "$-\\dfrac45$", "$\\dfrac15$"], "a": 2, "s": "সি.বো.'২৩", "e": "$\\cot\\theta$ ধনাত্মক ও $\\cos\\theta$ ঋণাত্মক হলে তৃতীয় চতুর্ভাগ, $\\sin\\theta$ ঋণাত্মক।"}, {"q": "$\\operatorname{cosec}(-330^\\circ)=$?", "o": ["$-2$", "$-\\dfrac2{\\sqrt3}$", "$\\dfrac2{\\sqrt3}$", "$2$"], "a": 3, "s": "দি.বো.'২২", "e": "$\\operatorname{cosec}(-330^\\circ)=\\operatorname{cosec}30^\\circ=2$।"}, {"q": "$\\sin(-3690^\\circ)=$?", "o": ["$0$", "$-1$", "$1$", "$\\dfrac1{\\sqrt2}$"], "a": 1, "s": "ম.বো.'২৩", "e": "$-3690^\\circ+3600^\\circ=-90^\\circ$।"}, {"q": "$\\operatorname{cosec}(-660^\\circ)=$?", "o": ["$-\\dfrac2{\\sqrt3}$", "$-\\dfrac{\\sqrt3}{2}$", "$\\dfrac2{\\sqrt3}$", "$\\dfrac{\\sqrt3}{2}$"], "a": 2, "s": "রা.বো.'১৭", "e": "$\\operatorname{cosec}(-660^\\circ)=\\operatorname{cosec}60^\\circ$।"}, {"q": "কোনটি সঠিক?", "o": ["$\\sin(-\\theta)=\\sin\\theta$", "$\\tan(-\\theta)=\\tan\\theta$", "$\\sec(-\\theta)=\\sec\\theta$", "$\\operatorname{cosec}(-\\theta)=\\operatorname{cosec}\\theta$"], "a": 2, "s": "রা.বো.'২৩", "e": "$\\cos$ ও $\\sec$ জোড় অপেক্ষক।"}, {"q": "$n$ বিজোড় হলে $\\sin\\{n\\pi+(-1)^n15^\\circ\\}=$?", "o": ["$\\dfrac{\\sqrt3-1}{2\\sqrt2}$", "$\\dfrac{\\sqrt3+1}{2\\sqrt2}$", "$\\dfrac{\\sqrt6+\\sqrt2}{4}$", "$\\dfrac{\\sqrt6-\\sqrt2}{2}$"], "a": 0, "s": "রা.বো.'২৫", "e": "রাশিটি $\\sin15^\\circ$-এর সমান।"}, {"q": "$\\cos(2n\\pi-30^\\circ)=$?", "o": ["$-\\dfrac{\\sqrt3}{2}$", "$\\dfrac{\\sqrt3}{2}$", "$-\\dfrac12$", "$\\dfrac12$"], "a": 1, "s": "সি.বো.'১৯", "e": "$\\cos(-30^\\circ)=\\cos30^\\circ$।"}, {"q": "$n$ পূর্ণসংখ্যা হলে $\\sin\\left\\{2n\\pi+(-1)^{2n}\\dfrac\\pi6\\right\\}=$?", "o": ["$-\\dfrac12$", "$\\dfrac12$", "$-\\dfrac{\\sqrt3}{2}$", "$\\dfrac{\\sqrt3}{2}$"], "a": 1, "s": "কু.বো.'২২", "e": "$(-1)^{2n}=1$, তাই $\\sin\\dfrac\\pi6$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch07-anu71';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=12*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
