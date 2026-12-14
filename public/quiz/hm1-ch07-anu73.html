@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৭, অনুশীলনী ৭.৩</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৭: সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত</span><span class="exercise">অনুশীলনী ৭.৩</span></div><div id="timer">9:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$\\sin(A-30^\\circ)+\\sin(150^\\circ+A)=$?", "o": ["$-\\dfrac12\\cos A$", "$0$", "$\\cos A$", "$\\sin A$"], "a": 1, "s": "সি.বো.'২৩", "e": "দ্বিতীয় পদ $\\sin(150^\\circ+A)=\\sin(30^\\circ-A)$; যোগফল $2\\sin A\\cos30^\\circ$ নয়, $\\sin(A-30^\\circ)+\\sin(30^\\circ-A)=0$।"}, {"q": "$A+B=\\dfrac\\pi4$ হলে $\\cos^2A-\\cos^2B=$?", "o": ["$\\dfrac1{\\sqrt2}\\cos(A-B)$", "$\\dfrac1{\\sqrt2}\\sin(B-A)$", "$\\dfrac{\\sqrt3}{2}\\cos(A-B)$", "$\\dfrac{\\sqrt3}{2}\\sin(B-A)$"], "a": 1, "s": "য.বো.'২৩", "e": "$\\cos^2A-\\cos^2B=\\sin(A+B)\\sin(B-A)$; $A+B=\\dfrac\\pi4$ বসালে $\\sin\\dfrac\\pi4\\sin(B-A)=\\dfrac1{\\sqrt2}\\sin(B-A)$।"}, {"q": "$A+B=\\dfrac\\pi2$ হলে $\\cos^2A-\\cos^2B=$?", "o": ["$\\sin(A-B)$", "$\\sin(B-A)$", "$\\cos(A-B)$", "$0$"], "a": 1, "s": "ব.বো.'২২", "e": "$\\cos^2A-\\cos^2B=\\sin(A+B)\\sin(B-A)$; $A+B=\\dfrac\\pi2$ বসালে $\\sin(B-A)$।"}, {"q": "$\\tan\\theta+2\\cot2\\theta=$?", "o": ["$\\cot\\theta$", "$\\tan\\theta$", "$2\\cot\\theta$", "$2\\tan\\theta$"], "a": 0, "s": "দি.বো.'২৫", "e": "$2\\cot2\\theta=\\cot\\theta-\\tan\\theta$ বলে $\\tan\\theta+2\\cot2\\theta=\\cot\\theta$।"}, {"q": "$\\dfrac{\\cot54^\\circ}{\\tan36^\\circ}+\\dfrac{\\tan20^\\circ}{\\cot70^\\circ}=$?", "o": ["$0$", "$1$", "$2$", "$3$"], "a": 2, "s": "সি.বো.'২২", "e": "$\\cot54^\\circ=\\tan36^\\circ$, $\\cot70^\\circ=\\tan20^\\circ$; রাশি $=\\dfrac{\\tan36^\\circ}{\\tan36^\\circ}+\\dfrac{\\tan20^\\circ}{\\tan20^\\circ}=2$।"}, {"q": "$\\sec^2\\dfrac{14\\pi}{17}-\\cot^2\\dfrac{23\\pi}{34}=$?", "o": ["$-2$", "$-1$", "$1$", "$2$"], "a": 2, "s": "সি.বো.'২৫", "e": "দুই পদে $\\dfrac{3\\pi}{17}$ কোণে নিলে $\\sec^2\\dfrac{3\\pi}{17}-\\tan^2\\dfrac{3\\pi}{17}=1$।"}, {"q": "$\\cos^23^\\circ+\\cos^26^\\circ+\\cdots+\\cos^287^\\circ=$?", "o": ["$14$", "$14.5$", "$28$", "$28.5$"], "a": 1, "s": "কু.বো.'২৫", "e": "$29$টি পদ, $14$ জোড়ার যোগফল $14$, মাঝে $\\cos^245^\\circ=\\dfrac12$; মোট $14.5$।"}, {"q": "$\\tan2\\theta-\\tan\\theta=$?", "o": ["$\\operatorname{cosec}2\\theta$", "$\\tan\\theta\\cos\\theta$", "$\\sin2\\theta$", "$\\tan\\theta\\sec2\\theta$"], "a": 3, "s": "দি.বো.'১৯", "e": "$\\tan2\\theta-\\tan\\theta=\\dfrac{\\sin\\theta}{\\cos2\\theta\\cos\\theta}$; $\\tan\\theta$ দিয়ে গুণ-ভাগে $\\tan\\theta\\sec2\\theta$।"}, {"q": "$f(x)=\\cos2x-\\sin2x=0$ হলে ক্ষুদ্রতম ধনাত্মক $x=$?", "o": ["$\\pi$", "$\\dfrac\\pi2$", "$\\dfrac\\pi4$", "$\\dfrac\\pi8$"], "a": 3, "s": "ম.বো.'২৫", "e": "$\\cos2x=\\sin2x$ হলে $\\tan2x=1$, $2x=\\dfrac\\pi4$, $x=\\dfrac\\pi8$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch07-anu73';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=9*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
