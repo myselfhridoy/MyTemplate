@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৭, অনুশীলনী ৭.৫</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৭: সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত</span><span class="exercise">অনুশীলনী ৭.৫</span></div><div id="timer">12:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$\\cot15^\\circ=$?", "o": ["$2+\\sqrt3$", "$2-\\sqrt3$", "$\\sqrt3$", "$-\\sqrt3$"], "a": 0, "s": "কু.বো.'২৫", "e": "$\\cot15^\\circ=\\cot(45^\\circ-30^\\circ)=\\dfrac{1+\\tan45^\\circ\\tan30^\\circ}{\\tan45^\\circ-\\tan30^\\circ}=2+\\sqrt3$।"}, {"q": "$\\operatorname{cosec}15^\\circ=$?", "o": ["$\\dfrac4{\\sqrt6-\\sqrt2}$", "$\\dfrac4{\\sqrt6+\\sqrt2}$", "$\\dfrac4{\\sqrt2-\\sqrt6}$", "$\\dfrac2{\\sqrt6-\\sqrt2}$"], "a": 0, "s": "ব.বো.'২৫", "e": "$\\sin15^\\circ=\\dfrac{\\sqrt6-\\sqrt2}{4}$ বলে $\\operatorname{cosec}15^\\circ=\\dfrac4{\\sqrt6-\\sqrt2}=\\sqrt6+\\sqrt2$।"}, {"q": "$2\\sin^275^\\circ=$?", "o": ["$\\dfrac{-1-\\sqrt3}{2}$", "$\\dfrac{2-\\sqrt3}{2}$", "$\\dfrac{1+\\sqrt3}{2}$", "$\\dfrac{2+\\sqrt3}{2}$"], "a": 3, "s": "রা.বো.'২৩", "e": "$2\\sin^275^\\circ=1-\\cos150^\\circ=1+\\dfrac{\\sqrt3}{2}=\\dfrac{2+\\sqrt3}{2}$।"}, {"q": "$2\\sin^215^\\circ=$?", "o": ["$\\dfrac{2-\\sqrt3}{2}$", "$\\dfrac{\\sqrt3+1}{2}$", "$\\dfrac{\\sqrt3-1}{2}$", "$\\dfrac{2+\\sqrt3}{2}$"], "a": 0, "s": "য.বো.'২২", "e": "$2\\sin^215^\\circ=1-\\cos30^\\circ=1-\\dfrac{\\sqrt3}{2}=\\dfrac{2-\\sqrt3}{2}$।"}, {"q": "$\\tan\\dfrac\\pi8=$?", "o": ["$1-\\sqrt2$", "$-1+\\sqrt2$", "$1+\\sqrt2$", "$-1-\\sqrt2$"], "a": 1, "s": "চ.বো.'২২", "e": "$\\tan\\dfrac\\pi8=\\tan22.5^\\circ=\\sqrt2-1$।"}, {"q": "$\\cos\\dfrac\\pi8=$?", "o": ["$\\dfrac12\\sqrt{2+\\sqrt2}$", "$\\dfrac12\\sqrt{2-\\sqrt2}$", "$\\dfrac1{\\sqrt2}\\sqrt{2+\\sqrt2}$", "$\\dfrac1{\\sqrt2}\\sqrt{2-\\sqrt2}$"], "a": 0, "s": "ঢা.বো.'১৯", "e": "$\\cos\\dfrac\\pi8=\\sqrt{\\dfrac{1+\\cos\\dfrac\\pi4}{2}}=\\dfrac12\\sqrt{2+\\sqrt2}$।"}, {"q": "$\\sqrt{4\\sin^2\\dfrac\\pi{24}}=$?", "o": ["$\\sqrt{2-\\sqrt{2+\\sqrt3}}$", "$\\sqrt{2+\\sqrt{2+\\sqrt3}}$", "$\\sqrt{2-\\sqrt{2-\\sqrt3}}$", "$\\sqrt{2+\\sqrt{2-\\sqrt3}}$"], "a": 0, "s": "ম.বো.'২৩", "e": "$\\sqrt{4\\sin^2\\dfrac\\pi{24}}=2\\sin7.5^\\circ=\\sqrt{2-\\sqrt{2+\\sqrt3}}$।"}, {"q": "$\\cos15^\\circ=$?", "o": ["$\\dfrac{\\sqrt3-1}{\\sqrt2}$", "$\\dfrac{\\sqrt3+1}{2\\sqrt2}$", "$\\dfrac{\\sqrt3+1}{\\sqrt2}$", "$\\dfrac{\\sqrt3-1}{2\\sqrt2}$"], "a": 1, "s": "দি.বো.'২২", "e": "$\\cos15^\\circ=\\cos(45^\\circ-30^\\circ)=\\dfrac{\\sqrt6+\\sqrt2}{4}$।"}, {"q": "$\\tan\\dfrac\\theta2=\\dfrac34$ হলে $\\cos\\theta=$?", "o": ["$\\dfrac9{16}$", "$\\dfrac7{25}$", "$\\dfrac{24}{25}$", "$\\dfrac{25}{7}$"], "a": 1, "s": "কু.বো.'২৩", "e": "$\\cos\\theta=\\dfrac{1-\\tan^2\\dfrac\\theta2}{1+\\tan^2\\dfrac\\theta2}=\\dfrac{1-\\dfrac9{16}}{1+\\dfrac9{16}}=\\dfrac7{25}$।"}, {"q": "$\\dfrac{1+\\cos\\theta}{\\sin\\theta}=$?", "o": ["$\\tan\\dfrac\\theta2$", "$\\cot\\dfrac\\theta2$", "$\\tan\\theta$", "$\\cot\\theta$"], "a": 1, "s": "চ.বো.'২৩", "e": "$\\dfrac{1+\\cos\\theta}{\\sin\\theta}=\\dfrac{2\\cos^2\\dfrac\\theta2}{2\\sin\\dfrac\\theta2\\cos\\dfrac\\theta2}=\\cot\\dfrac\\theta2$।"}, {"q": "$\\tan\\dfrac\\alpha2=7$ হলে $4\\sin\\alpha-3\\cos\\alpha=$?", "o": ["$5$", "$4$", "$3$", "$6$"], "a": 1, "s": "ঢা.বো.'২২", "e": "$\\sin\\alpha=\\dfrac{2\\tan\\dfrac\\alpha2}{1+\\tan^2\\dfrac\\alpha2}=\\dfrac{14}{50}=\\dfrac7{25}$, $\\cos\\alpha=\\dfrac{1-49}{1+49}=-\\dfrac{24}{25}$; $4\\cdot\\dfrac7{25}-3\\left(-\\dfrac{24}{25}\\right)=4$।"}, {"q": "$\\cos7\\dfrac12{}^\\circ=$?", "o": ["$\\dfrac12\\sqrt{2-\\sqrt{2+\\sqrt3}}$", "$\\dfrac12\\sqrt{2+\\sqrt{2+\\sqrt3}}$", "$\\dfrac12\\sqrt{2+\\sqrt{2-\\sqrt3}}$", "$\\dfrac12\\sqrt{2-\\sqrt{2-\\sqrt3}}$"], "a": 1, "s": "ঢা.বো.'১৭", "e": "$7\\dfrac12{}^\\circ=\\dfrac{15^\\circ}{2}$ ধরে অর্ধকোণ সূত্র বসালে $\\cos7.5^\\circ=\\dfrac12\\sqrt{2+\\sqrt{2+\\sqrt3}}$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch07-anu75';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=12*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
