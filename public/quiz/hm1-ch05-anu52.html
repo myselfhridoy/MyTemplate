@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৪, অনুশীলনী ৫.২</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৫: বিন্যাস ও সমাবেশ</span><span class="exercise">অনুশীলনী ৫.২</span></div><div id="timer">16:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[
+{q:'${}^nP_r={}^nC_r$ হলে $r$-এর মান কোনটি ($r>0$)?',o:['$n$','$1$','$2$','$0$'],a:1,s:'',e:'${'},
+{q:'${}^nC_2=\\dfrac35\\times{}^nC_4$ হলে $n$-এর মান কত?',o:['$3$','$5$','$7$','$9$'],a:2,s:'',e:'সরল করলে $(n-2)(n-3)=20$; $n=7$।'},
+{q:'$16$ বাহুবিশিষ্ট একটি সমতলিক ক্ষেত্রের কর্ণের সংখ্যা কত?',o:['$240$','$224$','$120$','$104$'],a:3,s:'দি.বো.\'১৭',e:'কর্ণ ${'},
+{q:'$6$ বাহুবিশিষ্ট একটি বহুভুজের কতটি কর্ণ আছে?',o:['$2$','$6$','$9$','$12$'],a:2,s:'চ.বো.\'১৯',e:'কর্ণ ${'},
+{q:'$10$ বাহুবিশিষ্ট সমতলিক ক্ষেত্রের কৌণিক বিন্দুর সংযোগে গঠিত কর্ণের সংখ্যা কত?',o:['$35$','$45$','$80$','$90$'],a:0,s:'ব.বো.\'১৯',e:'কর্ণ ${'},
+{q:'$7$টি বিন্দু (কোনো তিনটি সমরেখ নয়) দ্বারা (i) রেখা আঁকা যাবে $21$টি (ii) ত্রিভুজ আঁকা যাবে $35$টি (iii) গঠিত সপ্তভুজের কর্ণ হবে $14$টি। কোনটি সঠিক?',o:['i ও ii','ii ও iii','i ও iii','i, ii ও iii'],a:3,s:'',e:'রেখা ${'},
+{q:'দুইটি সমান্তরাল সরলরেখার উপর যথাক্রমে $6$টি ও $10$টি বিন্দু ব্যবহার করে কতগুলি ত্রিভুজ গঠন করা সম্ভব?',o:['$420$','$560$','$720$','$2520$'],a:0,s:'',e:'${'},
+{q:'একটি সমতলে $15$টি বিন্দুর $5$টি একই সরলরেখায় অবস্থিত, অন্য কোনো তিনটি সমরেখ নয়। বিন্দুগুলি শীর্ষ ধরে কতগুলি ত্রিভুজ গঠন করা যায়?',o:['$445$','$455$','$460$','$4550$'],a:0,s:'',e:'${'},
+{q:'$12$টি বইয়ের মধ্যে $5$টি বই কত প্রকারে বাছাই করা যায় যাতে নির্দিষ্ট দুইটি বই সর্বদা বাদ থাকে?',o:['$120$','$225$','$252$','$128$'],a:2,s:'',e:'নির্দিষ্ট দুটি বাদ দিলে বাকি $10$টি থেকে $5$টি বাছাই ${'},
+{q:'$14$ সদস্যের দল থেকে (i) একজন অধিনায়ক নির্দিষ্ট রেখে $11$ সদস্যের দল বাছাই ${}^{13}C_{10}$ উপায়ে (ii) $10$ জনকে লাইনে সাজানো ${}^{14}C_{10}\\times10!$ উপায়ে (iii) এক বা একাধিক সদস্যকে নিমন্ত্রণ $2^{14}-1$ উপায়ে। কোনটি সঠিক?',o:['i ও ii','ii ও iii','i ও iii','i, ii ও iii'],a:3,s:'',e:'তিনটি গণনাই সঠিক।'},
+{q:'একজনের $6$ জন বন্ধু আছেন। তিনি কত প্রকারে একজন বা একাধিক বন্ধুকে নিমন্ত্রণ করতে পারেন?',o:['$63$','$72$','$54$','$81$'],a:0,s:'',e:'$2^6-1=63$ উপায়ে।'},
+{q:'$277200$ সংখ্যাটির উৎপাদকের সংখ্যা কত?',o:['$120$','$160$','$180$','$200$'],a:2,s:'',e:'$277200=2^4\\times3^2\\times5^2\\times7\\times11$; উৎপাদক $(4+1)(2+1)(2+1)(1+1)(1+1)=180$টি।'},
+{q:'DHAKA শব্দটি থেকে প্রতিবারে $4$টি করে অক্ষর নিয়ে মোট সমাবেশ সংখ্যা কত?',o:['$3$','$4$','$7$','$11$'],a:1,s:'',e:'দুটি $A$সহ বাছাই ${'},
+{q:'$6$ জন শিক্ষার্থীকে সমান সংখ্যক শিক্ষার্থীর দুইটি দলে কত রকমে বিভক্ত করা যায়?',o:['$10$','$20$','$60$','$120$'],a:0,s:'কু.বো.\'১৭',e:'দল দুটির নাম নেই; $\\dfrac{6!'},
+{q:'$2x$টি ভিন্ন বস্তু দুইজন নির্দিষ্ট ব্যক্তির মধ্যে সমানভাবে কত উপায়ে ভাগ করা যায়?',o:['$\\dfrac{(2x)!','2!(x!)^2}$','$\\dfrac{(2x)!','(x!)^2}$}{$\\dfrac{(2x)!}{x!}$}{$\\dfrac{(2x)!}{(2x)!}$'],a:1,s:'সি.বো.\'১৭',e:'ব্যক্তি দুজন নির্দিষ্ট, তাই অদলবদলে ভিন্ন ভাগ পাওয়া যায়; $2!$ দিয়ে ভাগ হয় না।'},
+{q:'$60$টি জিনিস সমান চার ভাগে ভাগ করলে সমাবেশ সংখ্যা কত?',o:['$\\dfrac{60!','(15!)^4}$','$\\dfrac{60!','4!(15!)^4}$}{$\\dfrac{60!}{4(15!)^4}$}{$\\dfrac{60!}{4!(15!)}$'],a:1,s:'কু.বো.\'১৯',e:'ভাগ চারটির আলাদা নাম নেই; তাই $4!$ দিয়ে ভাগ করতে হয়।'}
+];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch05-anu52';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=16*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
