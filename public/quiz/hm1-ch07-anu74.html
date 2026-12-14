@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৭, অনুশীলনী ৭.৪</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৭: সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত</span><span class="exercise">অনুশীলনী ৭.৪</span></div><div id="timer">13:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$\\tan\\theta=\\dfrac13$ হলে $\\cos2\\theta=$?", "o": ["$\\dfrac35$", "$\\dfrac34$", "$\\dfrac45$", "$\\dfrac54$"], "a": 2, "s": "ঢা.বো.'২৫", "e": "$\\cos2\\theta=\\dfrac{1-\\tan^2\\theta}{1+\\tan^2\\theta}=\\dfrac{1-\\dfrac19}{1+\\dfrac19}=\\dfrac45$।"}, {"q": "$\\sin5^\\circ=p$ হলে $\\sin10^\\circ=$?", "o": ["$2p\\sqrt{1-p^2}$", "$2\\sqrt{1-p^3}$", "$2p\\sqrt{p^2-1}$", "$2p$"], "a": 0, "s": "চ.বো.'২৫", "e": "$\\sin10^\\circ=2\\sin5^\\circ\\cos5^\\circ=2p\\sqrt{1-p^2}$।"}, {"q": "$\\cos10^\\circ=x$ হলে $\\sin20^\\circ=$?", "o": ["$2x-1$", "$2x$", "$2x\\sqrt{x^2-1}$", "$2x\\sqrt{1-x^2}$"], "a": 3, "s": "ব.বো.'২৫", "e": "$\\sin20^\\circ=2\\sin10^\\circ\\cos10^\\circ=2x\\sqrt{1-x^2}$।"}, {"q": "$\\tan\\beta=\\dfrac{b}{a}$ হলে $\\cos2\\beta=$?", "o": ["$\\dfrac{2ab}{a^2-b^2}$", "$\\dfrac{2ab}{a^2+b^2}$", "$\\dfrac{a^2+b^2}{a^2-b^2}$", "$\\dfrac{a^2-b^2}{a^2+b^2}$"], "a": 3, "s": "দি.বো.'২৫", "e": "$\\cos2\\beta=\\dfrac{1-\\tan^2\\beta}{1+\\tan^2\\beta}$-তে $\\tan\\beta=\\dfrac{b}{a}$ বসালে $\\dfrac{a^2-b^2}{a^2+b^2}$।"}, {"q": "$\\cos2A=$\\\\ i. $-2\\sin^2A+1$\\\\ ii. $2\\cos^2A-1$\\\\ iii. $\\dfrac{1-\\tan^2A}{\\sec^2A}$", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 3, "s": "য.বো.'২৫", "e": "$\\cos2A=1-2\\sin^2A=2\\cos^2A-1=\\dfrac{1-\\tan^2A}{1+\\tan^2A}$; তিনটিই সঠিক।"}, {"q": "$\\sin\\theta=\\dfrac13$ হলে $\\sin3\\theta=$?", "o": ["$\\dfrac{27}{31}$", "$-\\dfrac{23}{27}$", "$\\dfrac{23}{27}$", "$\\dfrac9{11}$"], "a": 2, "s": "কু.বো.'২৩", "e": "$\\sin3\\theta=3\\sin\\theta-4\\sin^3\\theta=3\\cdot\\dfrac13-4\\cdot\\dfrac1{27}=\\dfrac{23}{27}$।"}, {"q": "$\\cos2\\theta$-এর ক্ষেত্রে\\\\ i. $1-2\\sin^2\\theta$\\\\ ii. $\\dfrac{1-\\tan^2\\theta}{\\sec^2\\theta}$\\\\ iii. $\\dfrac{1+\\tan^2\\theta}{1-\\tan^2\\theta}$", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 0, "s": "চ.বো.'১৯", "e": "$\\cos2\\theta=1-2\\sin^2\\theta=\\dfrac{1-\\tan^2\\theta}{1+\\tan^2\\theta}=2\\cos^2\\theta-1$; তিনটিই সঠিক।"}, {"q": "$\\cot\\theta=\\dfrac{12}{5}$, $\\pi<\\theta<\\dfrac{3\\pi}{2}$ হলে $\\tan2\\theta=$?", "o": ["$\\dfrac{120}{119}$", "$\\dfrac{120}{169}$", "$\\dfrac{60}{119}$", "$\\dfrac{60}{169}$"], "a": 0, "s": "ব.বো.'১৯", "e": "$\\cot\\theta=\\dfrac{12}5$ হলে $\\tan\\theta=\\dfrac5{12}$; $\\tan2\\theta=\\dfrac{2\\tan\\theta}{1-\\tan^2\\theta}=\\dfrac{120}{119}$।"}, {"q": "$3\\cos20^\\circ-4\\cos^320^\\circ=$?", "o": ["$-\\dfrac{\\sqrt3}{2}$", "$-\\dfrac12$", "$\\dfrac12$", "$\\dfrac{\\sqrt3}{2}$"], "a": 1, "s": "ঢা.বো.'২৫", "e": "রাশি $=-(4\\cos^320^\\circ-3\\cos20^\\circ)=-\\cos60^\\circ=-\\dfrac12$।"}, {"q": "$\\cos\\theta=\\dfrac12\\left(a+\\dfrac1a\\right)$ হলে $\\cos3\\theta=$?", "o": ["$\\dfrac18\\left(a^3+\\dfrac1{a^3}\\right)$", "$\\dfrac13\\left(a^3+\\dfrac1{a^3}\\right)$", "$\\dfrac12\\left(a^3+\\dfrac1{a^3}\\right)$", "$\\dfrac32\\left(a^3+\\dfrac1{a^3}\\right)$"], "a": 2, "s": "সি.বো.'২২", "e": "$\\cos3\\theta=4\\cos^3\\theta-3\\cos\\theta$-তে $\\cos\\theta=\\dfrac12\\left(a+\\dfrac1a\\right)$ বসালে $\\dfrac12\\left(a^3+\\dfrac1{a^3}\\right)$।"}, {"q": "$\\cos2A=\\dfrac35$ হলে $\\sin A=$?", "o": ["$\\pm\\dfrac1{\\sqrt{10}}$", "$\\pm\\dfrac1{\\sqrt5}$", "$\\pm\\sqrt{\\dfrac35}$", "$\\dfrac2{\\sqrt5}$"], "a": 1, "s": "চ.বো.'২২", "e": "$\\sin^2A=\\dfrac{1-\\cos2A}{2}=\\dfrac{1-\\dfrac35}{2}=\\dfrac15$; $\\sin A=\\pm\\dfrac1{\\sqrt5}$।"}, {"q": "$\\sin^4\\theta-\\cos^4\\theta=$?", "o": ["$1+2\\sin^2\\theta$", "$1+2\\cos^2\\theta$", "$2\\sin^2\\theta-1$", "$2\\cos^2\\theta-1$"], "a": 2, "s": "ম.বো.'২২", "e": "$(\\sin^2\\theta-\\cos^2\\theta)(\\sin^2\\theta+\\cos^2\\theta)=-\\cos2\\theta$।"}, {"q": "$\\tan4\\theta=$?", "o": ["$\\dfrac{2\\tan2\\theta}{1+\\tan^22\\theta}$", "$\\dfrac{2\\tan2\\theta}{1-\\tan^22\\theta}$", "$\\dfrac{2\\tan\\theta}{1-\\tan^2\\theta}$", "$\\dfrac{1-\\tan^22\\theta}{1+\\tan^22\\theta}$"], "a": 1, "s": "ম.বো.'২৩", "e": "$\\tan2A$ সূত্রে $A=2\\theta$ বসালে $\\tan4\\theta=\\dfrac{2\\tan2\\theta}{1-\\tan^22\\theta}$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch07-anu74';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=13*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
