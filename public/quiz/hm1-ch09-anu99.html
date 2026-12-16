@@ -83,7 +83,7 @@ function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.re
   if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
   document.getElementById('e'+i).style.display='block';});
  const r=document.getElementById('result');r.style.display='block';
- r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=10?'অসাধারণ!':score>=7?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
  document.getElementById('submit').style.display='none';
  window.scrollTo({top:0,behavior:'smooth'});}
 </script>
