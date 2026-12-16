@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় অধ্যায় ৯: অন্তরীকরণ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৯: অন্তরীকরণ</span><span class="exercise">অনুশীলনী অনুশীলনী ৯.৭</span></div><div id="timer">15:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "$y=\\sec x$ হলে $y_2+y$ এর মান কোনটি?", "o": ["$2$", "$2y$", "$2y^2$", "$2y^3$"], "a": 3, "s": "চ.বো.'২৩", "e": "$y_2=y(2y^2-1)$ থেকে $y_2+y=2y^3$।"}, {"q": "$y=\\ln e^{x^2}$ হলে $y_2$ কত?", "o": ["$2x$", "$e^{x^2}\\ln e^{x^2}$", "$2$", "$e^{x^2}$"], "a": 2, "s": "রা.বো.'২৩", "e": "$y=x^2$, $y_1=2x$, $y_2=2$।"}, {"q": "$y=\\sin 2x$ হলে $y_n$ এর মান কোনটি?", "o": ["$2^n\\sin\\left(\\dfrac{n\\pi}{2}-2x\\right)$", "$2^n\\sin\\left(\\dfrac{n\\pi}{2}+2x\\right)$", "$\\sin\\left(\\dfrac{n\\pi}{2}-2x\\right)$", "$\\sin\\left(\\dfrac{n\\pi}{2}+2x\\right)$"], "a": 1, "s": "ঢা.বো.'২৫, দি.বো.'২২", "e": "সূত্র: $y_n=2^n\\sin\\left(\\dfrac{n\\pi}{2}+2x\\right)$।"}, {"q": "$y=\\cos(ax+b)$ হলে $y_n$ কোনটি?", "o": ["$(-1)^na^n\\sin\\left(\\dfrac{n\\pi}{2}+ax+b\\right)$", "$a^n\\sin\\left(\\dfrac{n\\pi}{2}+ax+b\\right)$", "$\\cos\\left(\\dfrac{n\\pi}{2}+ax+b\\right)$", "$a^n\\cos\\left(\\dfrac{n\\pi}{2}+ax+b\\right)$"], "a": 3, "s": "রা.বো.'২৫, দি.বো.'২১", "e": "সূত্র: $y_n=a^n\\cos\\left(\\dfrac{n\\pi}{2}+ax+b\\right)$।"}, {"q": "$\\cos 3x$ এর $n$-তম অন্তরজ কোনটি?", "o": ["$3^n\\cos 3x$", "$3^n\\sin 3x$", "$3^n\\cos\\left(\\dfrac{n\\pi}{2}+3x\\right)$", "$3^n\\sin\\left(\\dfrac{n\\pi}{2}+3x\\right)$"], "a": 2, "s": "কু.বো.'২৫, ঢা.বো.'১৯", "e": "সূত্র: $3^n\\cos\\left(\\dfrac{n\\pi}{2}+3x\\right)$।"}, {"q": "$y=\\dfrac1x$ হলে $y_3$ কত?", "o": ["$-\\dfrac{3!}{x^4}$", "$\\dfrac{3!}{x^4}$", "$-\\dfrac1{x^4}$", "$\\dfrac1{x^4}$"], "a": 0, "s": "চ.বো.'২৫", "e": "$y_n=\\dfrac{(-1)^nn!}{x^{n+1}}$, $n=3$ বসালে $-\\dfrac{3!}{x^4}$।"}, {"q": "$y=\\cos x$ হলে $y_n$ কোনটি?", "o": ["$\\sin\\left(\\dfrac{n\\pi}{2}+x\\right)$", "$\\sin\\left(\\dfrac{n\\pi}{2}-x\\right)$", "$\\cos\\left(\\dfrac{n\\pi}{2}+x\\right)$", "$\\cos\\left(\\dfrac{n\\pi}{2}-x\\right)$"], "a": 2, "s": "ব.বো.'২৫", "e": "সূত্র: $y_n=\\cos\\left(\\dfrac{n\\pi}{2}+x\\right)$।"}, {"q": "$x$ এর সাপেক্ষে $\\cos 2x$ এর $n$-তম অন্তরজ কোনটি?", "o": ["$2^n\\cos\\left(\\dfrac{n\\pi}{2}-2x\\right)$", "$2^n\\cos\\left(\\dfrac{n\\pi}{2}+2x\\right)$", "$\\cos\\left(\\dfrac{n\\pi}{2}-2x\\right)$", "$\\cos\\left(\\dfrac{n\\pi}{2}+2x\\right)$"], "a": 1, "s": "ম.বো.'২৫", "e": "সূত্র: $2^n\\cos\\left(\\dfrac{n\\pi}{2}+2x\\right)$।"}, {"q": "$y=e^x$ হলে $y_4$ কত?", "o": ["$e^{3x}$", "$e^{-x}$", "$e^x$", "$e^{-4x}$"], "a": 2, "s": "কু.বো.'২৩", "e": "$e^x$-এর প্রতিটি অন্তরজ $e^x$।"}, {"q": "$y=\\dfrac{2}{3x}$ হলে $y_3$ কত?", "o": ["$-\\dfrac4{x^4}$", "$\\dfrac4{x^4}$", "$4x^4$", "$-4x^4$"], "a": 0, "s": "চ.বো.'২২", "e": "$y_3=\\dfrac23\\cdot\\left(-\\dfrac{3!}{x^4}\\right)=-\\dfrac4{x^4}$।"}, {"q": "$\\dfrac{d^{10}}{dx^{10}}(x^{10})$ এর মান কত?", "o": ["$10!$", "$10!\\cdot x$", "$10!\\cdot x^2$", "$0$"], "a": 0, "s": "রা.বো.'২১", "e": "$x^{10}$-এর ১০ম অন্তরজ $10!$।"}, {"q": "$f(x)=\\ln(1-x)$ হলে $f''(2)$ এর মান কত?", "o": ["$-\\dfrac19$", "$-1$", "$\\dfrac19$", "$1$"], "a": 1, "s": "রা.বো.'২১", "e": "$f'(x)=-\\dfrac1{1-x}$, $f''(x)=-\\dfrac1{(1-x)^2}$, $f''(2)=-1$।"}, {"q": "$y=\\sin x$ হলে $y_n$ কোনটি?", "o": ["$\\cos\\left(\\dfrac{n\\pi}{2}+x\\right)$", "$\\cos\\left(\\dfrac{n\\pi}{2}-x\\right)$", "$\\sin\\left(\\dfrac{n\\pi}{2}+x\\right)$", "$\\sin\\left(\\dfrac{n\\pi}{2}-x\\right)$"], "a": 2, "s": "সি.বো.'২১", "e": "সূত্র: $y_n=\\sin\\left(\\dfrac{n\\pi}{2}+x\\right)$।"}, {"q": "$f(x)=\\sin\\dfrac{x}{2}$ হলে $f''\\left(\\dfrac\\pi2\\right)$ কত?", "o": ["$-\\dfrac1{2\\sqrt2}$", "$-\\dfrac1{4\\sqrt2}$", "$\\dfrac1{2\\sqrt2}$", "$\\dfrac1{\\sqrt2}$"], "a": 1, "s": "ব.বো.'২১", "e": "$f''(x)=-\\dfrac14\\sin\\dfrac{x}{2}$, $x=\\dfrac\\pi2$ বসালে $-\\dfrac14\\cdot\\dfrac1{\\sqrt2}$।"}, {"q": "$\\dfrac{d^7}{dx^7}(5x^6)$ এর মান কত?", "o": ["$6!$", "$7!$", "$0$", "$30$"], "a": 2, "s": "ঢা.বো.'১৯", "e": "$5x^6$-এর ৬ষ্ঠ অন্তরজ ধ্রুবক, ৭ম অন্তরজ $0$।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hm1-ch09-anu97';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=15*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=12?'অসাধারণ!':score>=9?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
