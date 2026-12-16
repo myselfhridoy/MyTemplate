@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H.M. Tutoring — MCQ Exam | উচ্চতর গণিত ১ম পত্র, অধ্যায় ৯, অনুশীলনী ৯.৯</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},startup:{typeset:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#f5f5f6;color:#2d2d30}
+header{background:#fff;color:#2d2d30;padding:10px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;position:fixed;top:0;left:0;right:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:52px;width:auto}
+.titles{text-align:center;line-height:1.2;min-width:0}
+.kicker{display:block;font-size:13px;color:#b91c1c;font-weight:600;letter-spacing:.5px}
+.chapter{display:block;font-size:21px;font-weight:700;color:#2d2d30;white-space:nowrap}
+.exercise{display:block;font-size:15px;font-weight:600;color:#666}
+#timer{font-weight:700;background:#b91c1c;color:#fff;padding:6px 14px;border-radius:20px;white-space:nowrap;justify-self:end}
+main{max-width:760px;margin:0 auto;padding:126px 14px 60px}
+@media (max-width:480px){
+ header{padding:8px;gap:6px}
+ .brand{gap:6px}
+ .brand img{width:48px;height:auto}
+ .titles{line-height:1.15}
+ .kicker{font-size:11px}
+ .chapter{font-size:min(19px,4.7vw);line-height:1.15}
+ .exercise{font-size:13px}
+ #timer{padding:5px 9px;font-size:14px}
+ main{padding-top:108px}
+}
+.q{background:#fff;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.q h3{margin:0 0 10px;font-size:16px;line-height:2.1}.q,.opt,.expl{overflow-x:auto;overflow-y:hidden}.q mjx-container,.opt mjx-container,.expl mjx-container{vertical-align:middle!important;font-size:92%!important;max-width:100%}.expl mjx-container{font-size:88%!important}.opt{line-height:1.9}.src{color:#666;font-size:13px;font-weight:400}
+.opt{display:block;width:100%;text-align:left;padding:11px 14px;margin:7px 0;border:1.5px solid #ddd;border-radius:9px;background:#fff;font-size:15px;cursor:pointer}
+.opt.sel{border-color:#b91c1c;background:#fdf0f0}
+.opt.right{border-color:#15803d;background:#e9f7ee}.opt.wrong{border-color:#b91c1c;background:#fdecec}
+.expl{display:none;background:#faf0f0;border-left:4px solid #b91c1c;padding:10px 14px;border-radius:6px;margin-top:10px;font-size:14px}
+#submit{display:block;width:100%;padding:15px;background:#b91c1c;color:#fff;border:0;border-radius:11px;font-size:17px;font-weight:700;cursor:pointer;margin-top:20px}
+#result{display:none;background:#2d2d30;color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+#result b{font-size:30px;color:#f3b3b3}
+footer{text-align:center;color:#777;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="/HMT%20Logo.png" alt="H.M. Tutoring"></div><div class="titles"><span class="kicker">উচ্চতর গণিত ১ম পত্র</span><span class="chapter">অধ্যায় ৯: অন্তরীকরণ</span><span class="exercise">অনুশীলনী ৯.৯</span></div><div id="timer">12:00</div></header>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<button id="submit" onclick="finish()">উত্তর জমা দাও</button>
+</main>
+<footer>Prepared By Hridoy Matber · H.M. Tutoring</footer>
+<script>
+const QS=[{"q": "ক্রমবর্ধমান ফাংশনের ক্ষেত্রে নিচের কোনটি সঠিক?", "o": ["$\\dfrac{dy}{dx}\\ge0$", "$\\dfrac{dy}{dx}>0$", "$\\dfrac{dy}{dx}<0$", "$\\dfrac{dy}{dx}\\le0$"], "a": 1, "s": "য.বো.'২১", "e": "ক্রমবর্ধমান ফাংশনের শর্ত $\\dfrac{dy}{dx}>0$।"}, {"q": "$x=a$ বিন্দুতে $f(x)$ ফাংশন ক্রমবর্ধমান হবে যদি—", "o": ["$f'(a)=0$", "$f'(a)<0$", "$f'(a)\\ne0$", "$f'(a)>0$"], "a": 3, "s": "য.বো.'২২, দি.বো.'২১", "e": "$x=a$ বিন্দুতে ক্রমবর্ধমান হওয়ার শর্ত $f'(a)>0$।"}, {"q": "$f(x)=3x^3-2x+1$। (i) $x=1$ বিন্দুতে $f(x)$ ক্রমবর্ধমান (ii) $x=-\\dfrac13$-এর জন্য $f(x)$-এর সর্বনিম্ন মান বিদ্যমান (iii) মূলবিন্দুতে $f(x)$-এর স্পর্শকের ঢাল $-2$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "a": 1, "s": "ম.বো.'২৫", "e": "$f'(x)=9x^2-2$; $f'(1)=7>0$ বলে (i) সঠিক, $f'\\left(-\\dfrac13\\right)=-1\\ne0$ বলে (ii) ভুল, $f'(0)=-2$ বলে (iii) সঠিক।"}, {"q": "$f(x)=x^2+1$ হলে— (i) $(1,2)$ বিন্দুতে অভিলম্বের ঢাল $-\\dfrac12$ (ii) $\\displaystyle\\int_0^1\\dfrac{2x}{x^2+1}\\,dx=\\ln2$ (iii) ফাংশনটির চরম বিন্দুর স্থানাঙ্ক $(0,1)$। নিচের কোনটি সঠিক?", "o": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "a": 3, "s": "দি.বো.'২২", "e": "$f'(x)=2x$; $x=1$-এ স্পর্শকের ঢাল $2$ বলে অভিলম্বের ঢাল $-\\dfrac12$, $\\displaystyle\\int_0^1\\dfrac{2x}{x^2+1}dx=\\left[\\ln(x^2+1)\\right]_0^1=\\ln2$, আর $f'(0)=0$ ও $f(0)=1$ বলে চরম বিন্দু $(0,1)$।"}, {"q": "$f(x)=x(2a-x)$-এর সর্বোচ্চ মান কোনটি?", "o": ["$a$", "$2a$", "$a^2$", "$2a^2$"], "a": 2, "s": "য.বো.'২২", "e": "$f'(x)=2a-2x=0$ থেকে $x=a$; সর্বোচ্চ মান $f(a)=a^2$।"}, {"q": "$y=x(1-x)$-এর সর্বোচ্চ মান কত?", "o": ["$-2$", "$2$", "$-6$", "$\\dfrac14$"], "a": 3, "s": "ম.বো.'২১", "e": "$y_1=1-2x=0$ থেকে $x=\\dfrac12$; সর্বোচ্চ মান $\\dfrac12\\cdot\\dfrac12=\\dfrac14$।"}, {"q": "$x$-এর মান কত হলে $\\dfrac{x}{\\ln x}$-এর মান ক্ষুদ্রতম হবে?", "o": ["$\\dfrac1e$", "$e$", "$-\\dfrac1e$", "$-e$"], "a": 1, "s": "য.বো.'২১", "e": "$\\dfrac{d}{dx}\\left(\\dfrac{x}{\\ln x}\\right)=\\dfrac{\\ln x-1}{(\\ln x)^2}=0$ থেকে $\\ln x=1$, $x=e$।"}, {"q": "$y=4e^x+e^{-x}$-এর লঘুমান কত?", "o": ["$-4$", "$3$", "$4$", "$5$"], "a": 2, "s": "দি.বো.'১৯", "e": "$y_1=4e^x-e^{-x}=0$ থেকে $e^{2x}=\\dfrac14$, $x=-\\ln2$; লঘুমান $4\\cdot\\dfrac12+2=4$।"}, {"q": "$f(x)=x^2-x$ ফাংশনটির চরম মান কত?", "o": ["$-\\dfrac14$", "$-\\dfrac12$", "$0$", "$\\dfrac12$"], "a": 0, "s": "কু.বো.'২১", "e": "$f'(x)=2x-1=0$ থেকে $x=\\dfrac12$; চরম মান $\\dfrac14-\\dfrac12=-\\dfrac14$।"}, {"q": "$f(x)=x^2-2x$ ফাংশনটি ক্রমহ্রাসমান হওয়ার শর্ত—", "o": ["$x>1$", "$x>2$", "$x<1$", "$x<2$"], "a": 2, "s": "সি.বো.'২২", "e": "$f'(x)=2x-2<0$ থেকে $x<1$।"}, {"q": "$f(x)=2x^3-15x^2+36x+10$ ফাংশনটি কোন ব্যবধিতে হ্রাস পায়?", "o": ["$x>1$", "$x<2$", "$x>3$", "$2<x<3$"], "a": 3, "s": "ব.বো.'২১", "e": "$f'(x)=6x^2-30x+36=6(x-2)(x-3)<0$ হয় $2<x<3$ ব্যবধিতে।"}, {"q": "$f(x)=2x^2-x+3$ হলে— (i) $(1,4)$ বিন্দুতে স্পর্শকের ঢাল $3$ (ii) $x<\\dfrac14$-এর জন্য $f(x)$ ক্রমহ্রাসমান (iii) $x=\\dfrac14$-এর জন্য $f(x)$-এর সর্বোচ্চ মান বিদ্যমান। নিচের কোনটি সঠিক?", "o": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "a": 0, "s": "দি.বো.'২২", "e": "$f'(x)=4x-1$; $f'(1)=3$ বলে (i) সঠিক, $x<\\dfrac14$-এ $f'(x)<0$ বলে (ii) সঠিক, $x=\\dfrac14$-এ লঘুমান বলে (iii) ভুল।"}];
+const BN=['ক','খ','গ','ঘ'];let sel=new Array(QS.length).fill(-1),done=false;
+const KEY='hmquiz-hm1-ch09-anu99';
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&Array.isArray(saved.sel))sel=saved.sel;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({sel:sel,t:t}));}catch(e){}}
+const quiz=document.getElementById('quiz');
+QS.forEach((it,i)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<h3>${i+1}. ${it.q} <span class="src">[${it.s}]</span></h3>`+
+ it.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${BN[j]}. ${o}</button>`).join('')+
+ `<div class="expl" id="e${i}"><b>ব্যাখ্যা:</b> ${it.e}</div>`;
+ quiz.appendChild(d);
+});
+function pick(i,j,btn){if(done)return;sel[i]=j;save();
+ btn.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
+let t=12*60;
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved&&typeof saved.t==='number'&&saved.t>0)t=saved.t;}catch(e){}
+document.querySelectorAll('.q').forEach((d,i)=>{if(sel[i]>=0)d.querySelectorAll('.opt')[sel[i]].classList.add('sel');});
+const tm=document.getElementById('timer');
+function showT(){tm.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+showT();
+const iv=setInterval(()=>{t--;save();showT();
+ if(t<=0)finish();},1000);
+function finish(){if(done)return;done=true;clearInterval(iv);try{localStorage.removeItem(KEY);}catch(e){}
+ let score=0;
+ QS.forEach((it,i)=>{const opts=document.querySelectorAll('.q')[i].querySelectorAll('.opt');
+  opts[it.a].classList.add('right');
+  if(sel[i]===it.a)score++;else if(sel[i]>=0)opts[sel[i]].classList.add('wrong');
+  document.getElementById('e'+i).style.display='block';});
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`তোমার স্কোর<br><b>${score} / ${QS.length}</b><br>${score>=17?'অসাধারণ!':score>=11?'ভালো, আরেকটু অনুশীলন করো।':'বইয়ের টাইপগুলো আবার দেখে নাও।'}`;
+ document.getElementById('submit').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
